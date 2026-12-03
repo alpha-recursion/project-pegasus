@@ -3,6 +3,32 @@
 A local-first desktop app for coding with AI. You chat with Claude (through the Claude Code CLI)
 and Gemini (through the `agy` CLI) in one conversation, on a repository on your own machine.
 
+![A chat where Claude added input validation, with the diff of its changes open beside it](assets/screenshots/chat-changes.png)
+
+## Screenshots
+
+The screenshots use a sample project and made-up chats.
+
+**Home.** Start a chat, see the project's branch and uncommitted changes, and pick up recent chats.
+
+![The Home screen](assets/screenshots/home.png)
+
+**One conversation, two models.** This chat started on Gemini and continued on Claude. The model
+picker groups models by the CLI they run through, and says plainly that Pegasus cannot block
+Gemini's file writes.
+
+![Switching model mid-chat](assets/screenshots/model-switch.png)
+
+**Insights.** Your own prompts per day, how often the prompt coach flagged a prompt, and cost and
+tokens per model. All of it is computed locally.
+
+![The Insights screen](assets/screenshots/insights.png)
+
+**Accounts.** Sign in to Claude Code and Gemini from the app. Accounts belong to the Personal or
+the Work side, and the two never mix.
+
+![The AI accounts settings](assets/screenshots/settings.png)
+
 ## Features
 
 - **Chat with tool calls.** Sessions sidebar, streamed answers, and tool calls shown as they run.
