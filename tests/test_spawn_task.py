@@ -1,4 +1,4 @@
-"""Delegation: a conversation handing work to the autonomous engine (phase 7).
+"""Delegation: a conversation handing work to the autonomous engine.
 
 This is the join between the two halves of PEGASUS, and the tests here are mostly
 about what it must *not* do. The engine underneath is unchanged and heavily

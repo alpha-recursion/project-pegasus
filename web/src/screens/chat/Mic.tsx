@@ -11,7 +11,7 @@ import { useToast } from "../../components/ui/Toast";
 const MAX_SECONDS = 120;
 
 /**
- * The composer's mic (docs/PLAN-CHAT-PARITY.md §4). Click to record, click
+ * The composer's mic. Click to record, click
  * again (or Enter) to stop; Esc throws the recording away. The engine turns the
  * audio into text on this machine and the text goes into the composer - never
  * sent on its own. The first use asks before downloading the speech model.

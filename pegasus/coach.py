@@ -1,4 +1,4 @@
-"""The Gemini prompt coach (plan phase 4): Gemini reads a draft before Claude does.
+"""The Gemini prompt coach: Gemini reads a draft before Claude does.
 
 If the draft is clear it goes to Claude untouched. If it is vague, Gemini asks
 one to four multiple-choice questions; the person answers, sees the refined
@@ -121,7 +121,7 @@ def availability(store: Store, project: Project, thread: Thread) -> Availability
     try:
         account = accounts_mod.account_for_turn("gemini_cli", project.tier)
     except TierRefused:
-        # No Work Gemini (owner's decision, 2026-11-14): off, never a Personal login.
+        # No Work Gemini: off, never a Personal login.
         return Availability(False, "The prompt coach uses Gemini, which is off in Work projects.", mode)
     if account is None:
         return Availability(False, "No Gemini account is set up.", mode)

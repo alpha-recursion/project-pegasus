@@ -1,11 +1,11 @@
 /**
- * Durable project knowledge (§12), and the triage queue in front of it.
+ * Durable project knowledge, and the triage queue in front of it.
  *
  * Three states, and keeping them visually apart is the whole point of the
  * screen:
  *
  * **Proposals** - a conversation suggested it. Not a fact yet, used nowhere,
- * and waiting for a person. §12.2 forbids an agent writing unverified claims
+ * and waiting for a person. The memory rules forbid an agent writing unverified claims
  * about its own work, and a model mid-turn is exactly that; the confirmation is
  * what separates "the model asserted this" from "a person said this is true".
  *
@@ -111,7 +111,7 @@ function MemoryBody({
       {view.proposals.length > 0 && (
         <div className="memory-proposals">
           <h3>Suggested in conversation</h3>
-          {/* Not facts yet. §12.2 forbids an agent writing unverified claims
+          {/* Not facts yet. The memory rules forbid an agent writing unverified claims
               about its own work, and a conversation is exactly that situation -
               so a suggestion is stored, shown here, and used nowhere until a
               person agrees. */}

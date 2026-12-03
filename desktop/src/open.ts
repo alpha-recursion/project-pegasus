@@ -1,8 +1,8 @@
 /**
  * Open a project, a task's worktree, or a file in either, with another app on
- * this machine: VS Code, Explorer, or a terminal (docs/DESKTOP-PLAN.md, phase 5).
+ * this machine: VS Code, Explorer, or a terminal.
  *
- * The page is untrusted (plan, finding 9), so it never names a location on
+ * The page is untrusted, so it never names a location on
  * disk. It names a *project*, optionally a *task*, and optionally a path
  * *relative* to that root. The root itself is read from the engine - the
  * repository a project was registered with, or the worktree PEGASUS recorded

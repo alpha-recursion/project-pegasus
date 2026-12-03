@@ -12,8 +12,8 @@
  * a screen that loses its title while it loads is a frame that moves under the
  * person reading it - the thing this whole pass is trying to stop.
  *
- * Phase 2 replaces the two bodies below with the shared state primitives. What
- * it must not replace is where the decision is made.
+ * The shared state primitives may replace the two bodies below. They must not
+ * replace where the decision is made.
  */
 
 import type { ReactNode } from "react";

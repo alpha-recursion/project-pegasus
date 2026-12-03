@@ -54,7 +54,7 @@ class Project(BaseModel):
     created_at: str
     updated_at: str
     hidden_at: str | None = None
-    #: Which tier's store this project was read from (docs/PLAN-ACCOUNTS-AND-TIERS.md).
+    #: Which tier's store this project was read from.
     #: Not a column: a project's tier is *where it is stored*, so nothing can
     #: relabel one by editing a row. Filled in by `Store`.
     tier: str = "personal"

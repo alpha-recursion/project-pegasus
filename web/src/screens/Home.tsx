@@ -18,7 +18,7 @@ import { IMAGE_LIMITS, useImageDraft } from "./chat/images";
 import { queueFirstMessage } from "./chat/firstMessage";
 
 /*
- * Home, rebuilt as a start screen like Claude Code's (docs/PLAN-CHAT-FIRST.md §5):
+ * Home, rebuilt as a start screen like Claude Code's:
  * a composer that starts a chat, the one piece of Git state a chat user cares
  * about, recent chats, and notices only when something is wrong. Nothing about
  * tasks, runs, integration or baselines - those screens are frozen and hidden.

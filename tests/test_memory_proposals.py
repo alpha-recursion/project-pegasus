@@ -1,6 +1,6 @@
 """Memory a conversation suggested, and the confirmation that makes it real.
 
-§12.2 forbids an agent mid-run writing facts about its own work, because a
+The memory rules forbid an agent mid-run writing facts about its own work, because a
 confident wrong entry poisons every future context packet. It does *not* forbid
 memory originating in a conversation - a person stating something durable there
 is the same act as `pegasus memory add`, and the rule's own words are that it

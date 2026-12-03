@@ -61,7 +61,7 @@
   overflow-wrap: normal;
 }
 
-/* ---------- Home: a start screen (docs/PLAN-CHAT-FIRST.md §5) ---------- */
+/* ---------- Home: a start screen ---------- */
 .home {
   min-height: 100%;
   display: flex;

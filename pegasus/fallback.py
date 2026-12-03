@@ -1,4 +1,4 @@
-"""Automatic fallback on a usage limit (plan phase 7, docs/PLAN-CHAT-FIRST.md §10).
+"""Automatic fallback on a usage limit.
 
 When a chat turn fails because its model reached a usage limit, and the person
 turned fallback on for that chat, the engine switches the chat to the other
@@ -7,12 +7,12 @@ once. This module decides *whether* and *to what*; the engine does the switch
 (`ConversationEngine.respond`), and the switch itself is the ordinary one
 (`select_model`), so the runtime's catch-up keeps it one conversation.
 
-Rules, each decided by the owner on 2026-11-17 or by the plan:
+Rules:
 
 - **Models, never accounts.** It always crosses to the *other vendor* (Claude
   Code <-> Gemini CLI). Another model of the same vendor runs on the same
   account and meets the same limit, and nothing here may pick another account:
-  account switching stays manual (docs/PLAN-ACCOUNTS-AND-TIERS.md §4.2). This
+  account switching stays manual. This
   is continuity across vendors, not a way around one account's limit.
 - **Off by default, per chat.** `thread.fallback` is '' until a person turns it on.
 - **Which model:** the chat's own `fallback_model` when it belongs to the other
@@ -23,7 +23,7 @@ Rules, each decided by the owner on 2026-11-17 or by the plan:
   shown as an ordinary failure.
 - **It stays.** The chat remains on the fallback model; the transcript note
   offers "Switch back", which is the ordinary model switch.
-- **Not in Work projects.** Work has no Gemini (owner, 2026-11-14), so there is
+- **Not in Work projects.** Work has no Gemini, so there is
   nothing to fall back to in either direction, and the toggle says so.
 """
 

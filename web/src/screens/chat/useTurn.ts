@@ -35,7 +35,7 @@ export function useTurn(project: string, ref: string | undefined, handlers: {
   onGone?: () => void;
   /** A model-written title was saved for this chat. */
   onTitle?: (title: string) => void;
-  /** A usage limit: the turn restarted on the other vendor's model (phase 7). */
+  /** A usage limit: the turn restarted on the other vendor's model. */
   onFallback?: (e: Extract<TurnEvent, { type: "fallback" }>) => void;
   /** The hook is holding a call for the person's answer. */
   onPermission?: (r: PermissionRequest) => void;
@@ -43,7 +43,7 @@ export function useTurn(project: string, ref: string | undefined, handlers: {
   const [socket, setSocket] = useState<SocketState>("connecting");
   const [live, setLive] = useState<LiveTurn | null>(null);
   const [sending, setSending] = useState(false);
-  // Calls the Claude Code hook is holding for an answer (plan phase 6). The
+  // Calls the Claude Code hook is holding for an answer. The
   // socket shows them; the answer goes over HTTP, and its settlement comes back here.
   const [permissions, setPermissions] = useState<PermissionRequest[]>([]);
   const ws = useRef<WebSocket | null>(null);

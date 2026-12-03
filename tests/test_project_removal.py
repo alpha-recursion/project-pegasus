@@ -1,7 +1,7 @@
 """Removing a project, with a backup first, and restoring it (pegasus/projects_admin.py).
 
 Each test states one rule from the module's docstring. The reason the feature
-exists is guardrail 8 (one folder, one tier): a repository opened as Personal
+exists is the rule "one folder, one tier": a repository opened as Personal
 before tiers existed could never be registered in Work, because nothing could
 remove it. Removal frees the folder; there is still no "change tier", so the
 project is registered fresh in the other tier.

@@ -752,7 +752,7 @@ export const api = {
   /**
    * Ask the orchestrator to stop this task's run and keep what it has.
    *
-   * Contract: docs/API-CONTRACT-PAUSE-RESUME.md. The response only acknowledges
+   * The response only acknowledges
    * the request - the run winds down on its own timescale, and the authoritative
    * PAUSED state arrives through a re-read, never from this return value.
    */

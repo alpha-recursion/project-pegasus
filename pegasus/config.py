@@ -25,8 +25,8 @@ def db_path() -> Path:
     return home() / "pegasus.db"
 
 
-#: The two compartments an AI account or a project can belong to
-#: (docs/PLAN-ACCOUNTS-AND-TIERS.md). Personal is the existing home; Work has
+#: The two compartments an AI account or a project can belong to.
+#: Personal is the existing home; Work has
 #: its own folder beneath it, so "wipe Work data" is deleting that folder.
 from .tiers import TIERS  # noqa: E402  (one definition; tiers.py imports nothing)
 

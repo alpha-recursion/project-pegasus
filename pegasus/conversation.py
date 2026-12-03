@@ -2,7 +2,7 @@
 
 The counterpart to `TaskPipeline`, and it follows the same rule - it owns no
 mechanism. Persistence belongs to the store, translation to a provider client,
-model choice to the registry, and (from phase 5) tool execution to the gateway.
+model choice to the registry, and tool execution to the gateway.
 What lives here is the sequence, because the sequence is what has to be right:
 
     append the user's turn
@@ -142,10 +142,10 @@ class ConversationEngine:
         return self.store.update_thread(thread.id, model_key=model_key)
 
     def select_account(self, thread: Thread, account_key: str | None) -> Thread:
-        """Point the chat at another of its tier's accounts (phase 3.5c), or
+        """Point the chat at another of its tier's accounts, or
         back to the tier's default with None. Manual, and only ever this: there
         is no automatic switching between accounts, on a usage limit or
-        otherwise (docs/PLAN-ACCOUNTS-AND-TIERS.md §4.2).
+        otherwise.
 
         Refused for an account of another tier - the same seal a turn meets, so
         a chat cannot even be *pointed* across it.
@@ -338,7 +338,7 @@ class ConversationEngine:
 
         The loop is bounded. An agent looping on a failing tool would otherwise
         spend a day's capacity discovering the same thing repeatedly - the same
-        reason every run carries a budget (§18.1). Hitting the bound ends the
+        reason every run carries a budget. Hitting the bound ends the
         turn with what it has and says so, rather than silently stopping.
         """
         thread = self.store.thread(thread.id)
@@ -363,7 +363,7 @@ class ConversationEngine:
             yield StreamChunk(kind=ChunkKind.ERROR, message=str(exc))
             return
 
-        # The tier seal (docs/PLAN-ACCOUNTS-AND-TIERS.md guardrails 2-4): which
+        # The tier seal: which
         # account answers is decided by the *project's* tier, and a provider
         # with no account there is refused rather than run on this machine's
         # own login. Here, in the engine, so a stale tab or a direct API call
@@ -389,7 +389,7 @@ class ConversationEngine:
         #
         # Scope holds through the hook on Claude Code, not the gateway. On an
         # advisory runtime (Gemini CLI) nothing holds it, so the current grants are
-        # restated as instructions instead. See docs/CLAUDE-CODE-BOUNDARY.md.
+        # restated as instructions instead.
         runtime = bool(model.capabilities.get("runtime"))
         specs = (
             [spec.as_dict() for spec in gateway.specs(runtime=runtime)] if gateway else []
@@ -608,11 +608,11 @@ class ConversationEngine:
         # CLI that session's socket and host-refreshed login, and every turn
         # failed to authenticate. Tasks always had this rule; chat did not.
         #
-        # The CLI runs as one *account* (docs/PLAN-ACCOUNTS-AND-TIERS.md): its
+        # The CLI runs as one *account*: its
         # own login folder via CLAUDE_CONFIG_DIR, and no environment override
         # that would answer as some other login. `respond` resolved it through
         # the tier seal; a caller that did not is resolved the same way here.
-        # Until a thread can choose (phase 3.5c) it is the tier's default.
+        # Until a thread can choose it is the tier's default.
         if account is not None:
             env, _ = accounts_mod.account_env(account)
         else:

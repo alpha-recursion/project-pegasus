@@ -96,7 +96,7 @@ def explain(
 
     sealed = _SEALED.match(text)
     if sealed:
-        # Personal and Work never mix (docs/PLAN-ACCOUNTS-AND-TIERS.md). The one
+        # Personal and Work never mix. The one
         # thing that changes the answer is an account in this project's tier.
         reason = sealed.group(1).strip()
         return _out(
@@ -144,7 +144,7 @@ def explain(
     if _LIMIT.search(text):
         # Points to the account selector rather than offering a switch here:
         # changing account is an ordinary choice made in the chat header, never
-        # a one-click way past a limit (owner's decision, 2026-11-15; plan §4.2).
+        # a one-click way past a limit.
         accounts_hint = (
             " If you use another Claude account, you can choose it in the chat header."
             if provider == "claude_code"

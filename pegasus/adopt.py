@@ -1,7 +1,6 @@
 """Adopting a conversation's working-tree changes as a task.
 
-A conversation edits the working tree the person is looking at (docs/PIVOT-
-ARCHITECTURE.md §E). That is what makes it feel like a coding assistant, and it is
+A conversation edits the working tree the person is looking at. That is what makes it feel like a coding assistant, and it is
 also why none of its edits have been through a gate: no baseline comparison, no
 risk routing, no review, no integration check. This module is how a person sends
 such a change through all of them without asking an agent to redo it.

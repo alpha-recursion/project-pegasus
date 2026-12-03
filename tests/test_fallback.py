@@ -1,4 +1,4 @@
-"""Automatic fallback on a usage limit (plan phase 7, pegasus/fallback.py).
+"""Automatic fallback on a usage limit (pegasus/fallback.py).
 
 The rules: off unless a person turned it on for the chat; only a usage limit
 triggers it; it crosses to the other vendor's model, never another account;

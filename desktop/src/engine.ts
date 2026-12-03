@@ -1,8 +1,7 @@
 /**
  * The engine: `python -m pegasus dashboard`, started, watched and stopped.
  *
- * The shell never decides anything the engine decides (docs/DESKTOP-PLAN.md,
- * rule 1). This file only owns the process: which Python, which port, which
+ * The shell never decides anything the engine decides. This file only owns the process: which Python, which port, which
  * token, whether it is healthy, and how it stops.
  *
  * Two rules here are load-bearing:
@@ -92,7 +91,7 @@ function resolveLaunch(root: string, port: number, workDir: string): Launch {
   }
   // The venv's own interpreter, not `uv run`: `sys.executable` must be a real
   // Python for the scope hook and every detached run, which start themselves as
-  // `sys.executable -m pegasus` (plan, finding 2). It also leaves one process to
+  // `sys.executable -m pegasus`. It also leaves one process to
   // stop instead of a uv wrapper in front of it.
   const venvPython = process.platform === "win32"
     ? path.join(root, ".venv", "Scripts", "python.exe")

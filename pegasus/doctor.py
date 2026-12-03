@@ -2,14 +2,14 @@
 
 The desktop app ships its own Python, but not the things PEGASUS drives: git,
 and the coding agents' own CLIs with their own credentials. A fresh machine
-missing one of them opens to errors that look like PEGASUS bugs
-(docs/DESKTOP-PLAN.md, finding 11). This answers the question up front, one
+missing one of them opens to errors that look like PEGASUS bugs.
+This answers the question up front, one
 check per thing, each saying how to fix it.
 
 One check is not about the machine at all: **the scope hook must launch**.
 On the Claude Code path, a hook that cannot start produces no answer, and no
-answer means "no opinion" - which under `bypassPermissions` means *allow*
-(CLAUDE.md, "A hook that cannot run is not a safe failure"). Bundling Python is
+answer means "no opinion" - which under `bypassPermissions` means *allow*:
+a hook that cannot run is not a safe failure. Bundling Python is
 exactly the change that could break how the hook launches, so the check runs
 the hook the way a chat does - same interpreter, same `-m pegasus scope hook
 --format claude-code` - with a request it must refuse, and passes only on a
@@ -150,7 +150,7 @@ def check_claude() -> Check:
 
 
 def check_accounts() -> list[Check]:
-    """Guardrail 6 (docs/PLAN-ACCOUNTS-AND-TIERS.md): every account has a login
+    """Guardrail 6: every account has a login
     of its own, and nothing in the environment can answer in its place.
 
     Two accounts sharing a folder - or one using the CLI's default `~/.claude`,

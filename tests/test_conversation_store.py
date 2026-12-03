@@ -341,7 +341,7 @@ def test_capabilities_are_data_the_ui_can_read(store: Store, model):
     """The frontend asks the backend what a model can do.
 
     A hardcoded list in React drifts on every provider release and is the thing
-    §8 of the product direction rules out explicitly.
+    the design rules out explicitly.
     """
     assert store.model_by_key(model.key).capabilities == {
         "tools": True,

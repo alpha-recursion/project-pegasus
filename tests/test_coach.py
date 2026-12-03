@@ -1,4 +1,4 @@
-"""The Gemini prompt coach (plan phase 4).
+"""The Gemini prompt coach.
 
 The rules stated here: the coach never blocks a message, it only coaches
 prompts for Claude, the tier seal decides which Gemini reads a draft (none in

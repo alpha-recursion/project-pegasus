@@ -31,7 +31,7 @@ chat = [
     "google-genai>=1.0.0",
     "openai>=1.60.0",
 ]
-# Local speech-to-text for the composer's mic (docs/PLAN-CHAT-PARITY.md §4).
+# Local speech-to-text for the composer's mic.
 # Optional and not in the installer's base bundle: it is large (onnxruntime,
 # ctranslate2, PyAV), and nothing else needs it. The speech model itself is
 # downloaded on first use, after the person approves it in the app.

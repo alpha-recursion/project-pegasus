@@ -1,8 +1,8 @@
 /**
- * The chat's Terminal pane (docs/PLAN-CHAT-FIRST.md §9, plan phase 6): a real
+ * The chat's Terminal pane: a real
  * shell in a pseudo-terminal, owned by this process, drawn by xterm.js in the page.
  *
- * The page is untrusted (plan, finding 9), so the rules of `open.ts` hold here:
+ * The page is untrusted, so the rules of `open.ts` hold here:
  * the page names a *project*, never a location. The shell's folder is the
  * project's repository as the engine records it, read here. The page can then
  * type into the shell it opened - which is what a terminal is - but cannot

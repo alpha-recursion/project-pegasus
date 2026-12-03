@@ -1,4 +1,4 @@
-"""Startup reconciliation (README §18.2).
+"""Startup reconciliation.
 
 The scenario every test here stands in for is the same one: the orchestrator died
 while agents were working, and the database is now describing a world that no

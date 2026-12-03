@@ -33,7 +33,7 @@ export function useOpenIn() {
 
 /**
  * "Open in VS Code / Show in Explorer / Open terminal here" for a project, a
- * task's worktree, or a file in either (docs/DESKTOP-PLAN.md, phase 5).
+ * task's worktree, or a file in either.
  *
  * Renders nothing outside the desktop app: a browser cannot open local apps,
  * and a menu whose every item fails is worse than no menu.

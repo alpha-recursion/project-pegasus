@@ -1,6 +1,6 @@
-"""The second gate: merge, then verify again (README §11.4, §11.5).
+"""The second gate: merge, then verify again.
 
-The claim under test is the one §11.4 makes: passing in an isolated worktree proves
+The claim under test: passing in an isolated worktree proves
 a change worked against a base that may no longer exist. So these tests build the
 case the first gate cannot see - two changes that are each green alone and broken
 together - and check that the second gate catches it, says *which* kind of failure
@@ -71,7 +71,7 @@ def committed_task(store, project, pegasus_home, agent, script="real_edit", **kw
 
 
 # ---------------------------------------------------------------------------
-# Risk assessment: the routing rule (§11.5)
+# Risk assessment: the routing rule
 # ---------------------------------------------------------------------------
 
 
@@ -204,7 +204,7 @@ def halves(store, project, agent):
 def test_a_change_green_alone_and_broken_merged_fails_the_second_gate(
     store, baselined, agent, pegasus_home
 ):
-    """§11.4 in one test: isolation proves a change worked against a base that may
+    """In one test: isolation proves a change worked against a base that may
     no longer exist."""
     (first, first_result), (second, second_result) = halves(store, baselined, agent)
 

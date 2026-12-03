@@ -21,7 +21,7 @@ export interface NavGroup {
 /*
  * One place defines the IA; the sidebar, palette and page titles all read it.
  *
- * Chat-first (docs/PLAN-CHAT-FIRST.md §4): the sidebar is Home, then the chats
+ * Chat-first: the sidebar is Home, then the chats
  * themselves, then a short footer. The orchestration screens are frozen and
  * only offered when Settings → Advanced turns them on. Models lives under
  * Settings; its route still resolves.

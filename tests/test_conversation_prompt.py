@@ -1,4 +1,4 @@
-"""The §7 context packet, for a conversation.
+"""The context packet, for a conversation.
 
 This is what connects the memory layer to the chat surface, and its absence was
 a real hole: chat turns were being sent with no system prompt at all, so a model

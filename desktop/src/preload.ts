@@ -3,7 +3,7 @@
  *
  * The window shows a page served over HTTP by a local process. If that page
  * could reach Node.js, a script injected into it could run anything on the
- * machine (plan, finding 9). So the page runs sandboxed with context isolation,
+ * machine. So the page runs sandboxed with context isolation,
  * and gets exactly this small, fixed object - no ipcRenderer, no require.
  * Every feature is a named function here, never a generic channel, and the
  * main process validates every argument again.

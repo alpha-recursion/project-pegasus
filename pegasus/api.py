@@ -839,7 +839,7 @@ def create_app(
         exception handler and prints a full traceback with no actionable content.
         A dashboard that logs a stack trace every time somebody closes a tab
         teaches its operator to ignore the log, which is the one thing the log
-        cannot afford (see docs/OBSERVABILITY.md).
+        cannot afford.
 
         This is a CPython issue, not one of ours: the connection is already gone
         either way, and there is nothing for a caller to do about it. Only that
@@ -1060,7 +1060,7 @@ def create_app(
 
         Windows has no SIGTERM: a supervisor that wants the engine gone can only
         kill it, and a killed engine leaves every chat's CLI process running and
-        possibly billing (docs/DESKTOP-PLAN.md, finding 4). This is the graceful
+        possibly billing. This is the graceful
         path the desktop shell takes first.
 
         Only served behind the guard. Without a token any web page could stop the
@@ -1100,11 +1100,11 @@ def create_app(
         repo_path = Path(repo_path_raw.strip()).expanduser().resolve()
         project_name = (body.get("name") or "").strip() or repo_path.name
         init_if_missing = body.get("init_if_missing", True)
-        # Fixed for the project's life (guardrail 1): there is no "change tier".
+        # Fixed for the project's life: there is no "change tier".
         tier = str(body.get("tier") or "personal")
         if tier not in tiers.TIERS:
             raise HTTPException(status_code=422, detail=f"tier must be one of {', '.join(tiers.TIERS)}")
-        # One repository, one tier (guardrail 8), and one name across both so a
+        # One repository, one tier, and one name across both so a
         # request naming a project reaches exactly one database.
         for other in tiers.TIERS:
             if other == tier or not tier_paths[other].exists():
@@ -1338,7 +1338,7 @@ def create_app(
     @app.get("/api/projects/{name}/working-tree")
     def project_working_tree(name: str) -> dict[str, Any]:
         """The one piece of Git state a chat user cares about: which branch the
-        repository is on and how many files are uncommitted (docs/PLAN-CHAT-FIRST.md §5).
+        repository is on and how many files are uncommitted.
 
         Read live, never cached - a person edits this tree while chatting. A
         repository git cannot read (folder gone, mid-rebase oddities, no
@@ -1363,7 +1363,7 @@ def create_app(
 
     @app.get("/api/projects/{name}/files")
     def project_files(name: str) -> dict[str, Any]:
-        """Every path the chat's Files pane can open (docs/PLAN-CHAT-FIRST.md §6).
+        """Every path the chat's Files pane can open.
 
         Tracked plus untracked-not-ignored, read live. Paths only; contents are
         asked for one file at a time. A missing folder answers with `error`.
@@ -2768,7 +2768,7 @@ def create_app(
 
     @app.get("/api/projects/{name}/memory")
     def memory(name: str, q: str = "", limit: int = 100) -> dict[str, Any]:
-        """Durable project knowledge (§12), read-only.
+        """Durable project knowledge, read-only.
 
         Read-only for the same reason the Logs surface is: memory is written by
         *verified tasks*, never by hand and never mid-run. A "add a fact" button
@@ -2788,7 +2788,7 @@ def create_app(
                 if q.strip()
                 else store.list_memory(project.id, include_invalidated=True, limit=limit)
             )
-            # Contradictions are surfaced, never adjudicated (§12.2): which of
+            # Contradictions are surfaced, never adjudicated: which of
             # two disagreeing facts is true is not something a term overlap can
             # decide. Reported as pairs, lowest id first so a pair appears once.
             seen: set[tuple[int, int]] = set()
@@ -2833,7 +2833,7 @@ def create_app(
         """A person agrees a proposal is true.
 
         This is the *only* way something a conversation suggested becomes
-        retrievable. §12.2 forbids an agent writing unverified facts about its
+        retrievable. The memory rules forbid an agent writing unverified facts about its
         own work; it does not forbid a person stating something durable in a
         chat. The confirmation is what tells those two apart, and it carries a
         name for the same reason a scope grant does.
@@ -2927,7 +2927,7 @@ def create_app(
         finally:
             store.close()
 
-    # ---- the Gemini prompt coach (plan phase 4) ---------------------------
+    # ---- the Gemini prompt coach ---------------------------
 
     @app.get("/api/projects/{name}/threads/{ref}/coach")
     def coach_status(name: str, ref: str) -> dict[str, Any]:
@@ -3061,7 +3061,7 @@ def create_app(
         finally:
             store.close()
 
-    # ---- automatic fallback on a usage limit (plan phase 7) ---------------
+    # ---- automatic fallback on a usage limit ---------------
 
     @app.get("/api/projects/{name}/threads/{ref}/fallback")
     def get_fallback(name: str, ref: str) -> dict[str, Any]:
@@ -3114,7 +3114,7 @@ def create_app(
         finally:
             store.close()
 
-    # ---- permission modes and held calls (plan phase 6) -------------------
+    # ---- permission modes and held calls -------------------
 
     @app.post("/api/projects/{name}/threads/{ref}/mode")
     def set_permission_mode(name: str, ref: str, body: dict[str, Any] = Body(...)) -> dict[str, Any]:
@@ -3301,7 +3301,7 @@ def create_app(
             store.close()
         return commands_mod.project_commands(project.repo_path)
 
-    # ---- voice input (docs/PLAN-CHAT-PARITY.md §4) -------------------------
+    # ---- voice input -------------------------
 
     @app.get("/api/voice")
     def voice_status() -> dict[str, Any]:
@@ -3411,7 +3411,7 @@ def create_app(
         """What has changed in the working tree this conversation edits.
 
         A thread has no branch and no base commit - it edits the tree the person
-        is looking at (docs/PIVOT-ARCHITECTURE.md §E) - so the comparison is
+        is looking at - so the comparison is
         HEAD against the tree, which covers staged and unstaged work alike.
 
         That means the diff is *not* attributable: a change the person made in
@@ -3866,7 +3866,7 @@ def create_app(
             provider = provider_of(model_key)
             from . import accounts
 
-            # The tier seal, before any prompt is built (guardrail 3).
+            # The tier seal, before any prompt is built.
             try:
                 account = accounts.account_for_turn(
                     provider, project.tier, store.thread(thread.id).account_key
@@ -3963,7 +3963,7 @@ def create_app(
             gateway = ToolGateway.for_thread(store, project, thread_now)
 
             def packet(for_thread: Any) -> str:
-                # The §7 context packet, for a conversation. Built per turn because
+                # The context packet, for a conversation. Built per turn because
                 # attachments, grants and the working tree all change between them -
                 # its *content* is stable enough to stay cacheable, but reading it
                 # from a snapshot would describe a repository that no longer exists.
@@ -4314,7 +4314,7 @@ def serve(
 
     `supervisor_pid` is for a supervisor such as the desktop shell: when that
     process dies, however it dies, we shut down cleanly instead of running
-    forever on a port nobody knows (docs/DESKTOP-PLAN.md, finding 5). See
+    forever on a port nobody knows. See
     `proc.wait_for_process_exit` for why this is neither a stdin watch nor
     "watch my parent".
     """

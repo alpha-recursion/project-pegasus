@@ -3304,7 +3304,7 @@ button.link:hover { text-decoration: underline; }
 
 .static { color: var(--muted); }
 
-/* ── Task workspace (Phase 2) ───────────────────────────────────────────
+/* ── Task workspace ───────────────────────────────────────────
    The task page was ten equal-weight panels in a flat column: "what you asked"
    and "scope denials" looked identical, so nothing led. It is now a header, an
    outcome, and two columns — the story on the left, who is behind it on the

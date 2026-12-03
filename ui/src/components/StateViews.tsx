@@ -3,8 +3,8 @@
  *
  * `EmptyState` already existed and was used on four screens; the other two
  * states had no component at all, so every screen invented its own - or, far
- * more often, drew nothing and let loading look identical to empty. Phase 0
- * gave the data three states; this is what those three states look like.
+ * more often, drew nothing and let loading look identical to empty. The data
+ * has three states; this is what those three states look like.
  *
  * They live together because the decision between them is one decision. A file
  * per state would let the next person add a fourth presentation for "loading,

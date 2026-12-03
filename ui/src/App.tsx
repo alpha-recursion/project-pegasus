@@ -481,8 +481,7 @@ export default function App() {
                   onRetry={() => project && void refresh(project)}
                   /* No title: this screen draws its own heading inline rather
                      than through ScreenHeader, so one here would appear only
-                     while loading and vanish on arrival. Phase 2 gives it a
-                     real header and this gains a title with it. */
+                     while loading and vanish on arrival. */
                   loadingLabel="Reading registered agents…"
                 >
                   {(rows) => (

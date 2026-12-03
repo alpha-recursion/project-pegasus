@@ -1,5 +1,5 @@
 /*
- * The chat's right-hand pane (docs/PLAN-CHAT-FIRST.md §6): one pane open at a
+ * The chat's right-hand pane: one pane open at a
  * time, toggled from the chat header. Both panes only read.
  *
  *  - Changes: the working tree against HEAD, one file at a time. "Revert file"
@@ -7,7 +7,7 @@
  *    decision first.
  *  - Files: a path search over the repository's file list and a read-only
  *    viewer. The backend opens only what that list shows (pegasus/files.py).
- *  - Terminal and Preview (phase 6): see ToolPanes.tsx.
+ *  - Terminal and Preview: see ToolPanes.tsx.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppWindow, ArrowLeft, FileCode2, FileDiff, FileMinus2, FilePlus2, FolderTree, ListChecks, RefreshCw, Search, SquareTerminal, X } from "lucide-react";

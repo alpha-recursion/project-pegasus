@@ -1,4 +1,4 @@
-"""The chat parity pass (docs/PLAN-CHAT-PARITY.md): the pieces with backend rules."""
+"""Chat features that have backend rules."""
 
 from __future__ import annotations
 

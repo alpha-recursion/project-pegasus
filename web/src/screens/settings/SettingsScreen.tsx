@@ -29,7 +29,7 @@ import { invalidate, useResource } from "../../api/resource";
 import { duration, relativeTime, shortSha, pluralize, absoluteTime } from "../../lib/format";
 import type { Provider, SettingDef, VerificationCommand } from "../../api/types";
 
-// Chat-first order (docs/PLAN-CHAT-FIRST.md §4): what a person signing in and
+// Chat-first order: what a person signing in and
 // picking a model needs comes first; workspace knobs that mostly govern tasks last.
 const SECTIONS: { group: string; items: { key: string; label: string; icon: LucideIcon; description: string }[] }[] = [
   {
@@ -223,7 +223,7 @@ function GlobalGroup({ group }: { group: string }) {
                 {s.type === "bool" ? (
                   <Toggle checked={Boolean(v)} onChange={(x) => setDraft({ ...draft, [s.key]: x })} label={<span className="sr-only">{s.label}</span>} />
                 ) : s.type === "model" ? (
-                  // A model of the other vendor (phase 7's fallback); empty picks one automatically.
+                  // A model of the other vendor (for the fallback); empty picks one automatically.
                   <Select value={v === null || v === undefined ? "" : String(v)} onChange={(e) => setDraft({ ...draft, [s.key]: e.target.value })} aria-label={s.label}>
                     <option value="">Automatic</option>
                     {(s.model_choices ?? []).map((c) => <option key={c.key} value={c.key}>{c.display_name}</option>)}

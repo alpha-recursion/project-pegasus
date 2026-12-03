@@ -1,4 +1,4 @@
-"""Demo 1: continuity with a hand-written three-task graph (README §28.1).
+"""Demo 1: continuity with a hand-written three-task graph.
 
 This is intentionally an integration-style test rather than a new scheduler. It
 uses real Git worktrees and the production lifecycle, with offline fake CLIs only

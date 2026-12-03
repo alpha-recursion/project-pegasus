@@ -26,7 +26,7 @@ body {
   place-items: center;
 }
 main { width: min(560px, calc(100% - 32px)); text-align: center; }
-/* The frame is hidden (phase 3), so the splash supplies its own drag strip under
+/* The frame is hidden, so the splash supplies its own drag strip under
    the native window buttons; without it the window could not be moved while the
    engine starts or after it fails. */
 .titlebar {

@@ -299,7 +299,7 @@ export const api = {
   detachThreadContext: (project: string, ref: string, path: string) =>
     del<{ detached: boolean }>(`${p(project)}/threads/${enc(ref)}/context${qs({ path })}`),
   threadScope: (project: string, ref: string) => get<ThreadScope>(`${p(project)}/threads/${enc(ref)}/scope`),
-  /** Ask / Auto-accept edits / Plan (plan phase 6). */
+  /** Ask / Auto-accept edits / Plan. */
   setPermissionMode: (project: string, ref: string, mode: PermissionMode) =>
     post<Thread>(`${p(project)}/threads/${enc(ref)}/mode`, { mode }),
   /** Calls the Claude Code hook is holding for an answer. */

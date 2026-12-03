@@ -1,5 +1,5 @@
 /**
- * The outcome, in one place (Phase 2F).
+ * The outcome, in one place.
  *
  * A person arriving at a finished task wants three things: what happened, what
  * it changed, and what to do next. Previously they had to assemble that from a

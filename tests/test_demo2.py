@@ -1,4 +1,4 @@
-"""Demo 2: decomposition and scheduling (README §28.2).
+"""Demo 2: decomposition and scheduling.
 
 Demo 1 proved the foundation - that work survives the agent. This proves the layer
 that stands on it: a planner discovers the tasks, the graph records what may not

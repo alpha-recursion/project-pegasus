@@ -429,7 +429,7 @@ export function Transcript({
       {messages.map((m) => {
         if (m.role === "USER" && isOnlyToolResults(m)) return null;
         if (m.role === "SYSTEM") {
-          // A usage-limit fallback (phase 7) names the model that hit the limit;
+          // A usage-limit fallback names the model that hit the limit;
           // only the newest one offers to return to it, and only while the chat is elsewhere.
           const back =
             m.stop_reason === "quota_fallback" && m.id === lastFallback?.id && m.model_key && actions?.onSwitchBack && actions.currentModel !== m.model_key

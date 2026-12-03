@@ -10,7 +10,7 @@ export interface TranscriptActions {
   onRetry?: (m: Message) => void;
   /** Rewrite this message in a new chat that continues from just before it. */
   onEdit?: (m: Message) => void;
-  /** Return the chat to the model a usage-limit fallback left (phase 7). */
+  /** Return the chat to the model a usage-limit fallback left. */
   onSwitchBack?: (modelKey: string) => void;
   /** The chat's current model, so "Switch back" is offered only while it is elsewhere. */
   currentModel?: string | null;

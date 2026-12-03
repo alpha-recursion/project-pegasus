@@ -1,4 +1,4 @@
-"""Wipe Work data (phase 3.5d, docs/PLAN-ACCOUNTS-AND-TIERS.md §6).
+"""Wipe Work data.
 
 The reason Work is a separate Pegasus home rather than a column: leaving an
 employer means deleting one folder, with nothing of it left mixed into Personal.

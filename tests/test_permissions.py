@@ -1,4 +1,4 @@
-"""Permission modes and held tool calls (plan phase 6, pegasus/permissions.py).
+"""Permission modes and held tool calls (pegasus/permissions.py).
 
 The rules: a new chat starts on Ask, an existing one keeps Auto; in Ask a call
 the grants do not cover is held for the person, never decided by silence, and

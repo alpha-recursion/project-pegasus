@@ -1,5 +1,5 @@
 /**
- * Verification as a first-class result (Phase 2E).
+ * Verification as a first-class result.
  *
  * Previously two dim lines reading "Task verification — its own worktree — not
  * run". Verification is the thing that decides whether a task is COMPLETED, so

@@ -53,8 +53,7 @@
   z-index: 30;
 }
 
-/* In the desktop app the top bar *is* the window's title bar (docs/DESKTOP-PLAN.md,
- * phase 3). Its empty space drags the window and double-click maximizes - both
+/* In the desktop app the top bar *is* the window's title bar. Its empty space drags the window and double-click maximizes - both
  * native, from `app-region`. The window buttons are Windows' own, drawn over the
  * right edge; `titlebar-area-*` says where they are, so nothing slides under
  * them at any width. The 138px fallback is three 46px Windows caption buttons.

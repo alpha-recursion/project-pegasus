@@ -1,5 +1,5 @@
 /*
- * The Terminal and Preview panes of the chat (docs/PLAN-CHAT-FIRST.md §9, phase 6).
+ * The Terminal and Preview panes of the chat.
  *
  *  - Terminal: a real shell in the project's folder, run by the desktop shell
  *    (desktop/src/terminal.ts) and drawn here with xterm.js. The page names the

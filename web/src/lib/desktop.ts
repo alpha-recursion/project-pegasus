@@ -1,5 +1,5 @@
 /**
- * The desktop shell, when there is one (docs/DESKTOP-PLAN.md).
+ * The desktop shell, when there is one.
  *
  * The same bundle runs in a browser and in the Electron window. Everything here
  * is an enhancement detected at runtime: in a browser `desktop` is undefined and

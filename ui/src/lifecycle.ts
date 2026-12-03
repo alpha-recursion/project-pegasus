@@ -64,7 +64,7 @@ export interface ActionSpec {
    * Nothing carries this today: pause, cancel, resume and reopen are all live.
    * The field stays because the next action added will need it before its
    * endpoint exists, and because a disabled-with-a-reason control is the right
-   * answer in that window. Contract: docs/API-CONTRACT-PAUSE-RESUME.md
+   * answer in that window.
    */
   pendingContract?: string;
 }

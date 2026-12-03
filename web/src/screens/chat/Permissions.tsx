@@ -6,10 +6,10 @@ import { api } from "../../api/client";
 import type { PermissionRequest } from "../../api/types";
 
 /**
- * A tool call the Claude Code hook is holding for the person (plan phase 6).
+ * A tool call the Claude Code hook is holding for the person.
  *
  * The hook waits in its own process; this card is the only way to answer it.
- * "Allow once" may go beyond the chat's allowed paths (owner, 2026-11-17); the
+ * "Allow once" may go beyond the chat's allowed paths; the
  * floor (.git, .env, outside the project) never reaches this card. No answer
  * within the hook's wait is a refusal, which the countdown says.
  */

@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Personal or Work: which half of Pegasus the window is showing
- * (docs/PLAN-ACCOUNTS-AND-TIERS.md). The backend keeps the two in separate
+ * Personal or Work: which half of Pegasus the window is showing.
+ * The backend keeps the two in separate
  * databases and decides a project's tier itself; this only says which one the
  * screens that name no project (the project list, models, accounts, usage,
  * settings) are about, and colours the shell so Work is never mistaken for

@@ -1,4 +1,4 @@
-"""Personal and Work, kept apart (docs/PLAN-ACCOUNTS-AND-TIERS.md, phase 3.5b).
+"""Personal and Work, kept apart.
 
 **A tier is where data is stored, not a label on it.** Work is a whole Pegasus
 home of its own (`config.tier_home("work")`: its own database, accounts and

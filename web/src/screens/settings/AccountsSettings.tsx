@@ -27,8 +27,8 @@ const WHAT_IT_DOES: Record<string, string> = {
  * right now? - and offers the one thing that changes the answer.
  *
  * Every Claude account has a login folder of its own, so signing in here is
- * separate from the Claude desktop app and terminals (phase 3.5a). Chats use
- * the default account until a chat can choose one (phase 3.5c).
+ * separate from the Claude desktop app and terminals. Chats use
+ * the default account until a chat can choose one.
  */
 export function AccountsSettings() {
   const accounts = useResource("accounts", () => api.accounts(), { staleMs: 0 });

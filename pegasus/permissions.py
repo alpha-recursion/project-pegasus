@@ -1,4 +1,4 @@
-"""Permission modes and held tool calls (plan phase 6).
+"""Permission modes and held tool calls.
 
 A chat decides its edits in one of three modes, stored on the thread
 (`thread.permission_mode`, schema v19):
@@ -15,8 +15,7 @@ Only Claude Code can be held: its `PreToolUse` hook is a process PEGASUS
 starts, so it can wait. Gemini (`agy`) has no per-call callback, so for it the
 mode is an instruction in the packet and nothing more - the UI says so.
 
-**Who may approve what.** "Allow once" may exceed the grants (the owner's
-decision of 2026-11-17, plan §12 Q2) - that is the point of asking - but never
+**Who may approve what.** "Allow once" may exceed the grants - that is the point of asking - but never
 the floor: a protected path (`.git`, `.env`, `.pegasus`), a path outside the
 repository, a `..` escape, an explicit DENY rule and a mutating git command are
 refused without a prompt, exactly as before. `askable` is that line.
@@ -25,7 +24,7 @@ refused without a prompt, exactly as before. `askable` is that line.
 the page, so the database is the meeting point. `hold` writes a pending
 `permission_request` and polls it; the chat socket shows pending rows; the
 answer endpoint calls `answer`; the hook sees it on its next poll. Nobody
-answering within `ASK_TIMEOUT_SECONDS` (five minutes, the owner's choice) is a
+answering within `ASK_TIMEOUT_SECONDS` (five minutes) is a
 denial, and so is a stopped turn (`deny_pending`). A held call is never allowed
 by silence.
 """
@@ -49,7 +48,7 @@ log = get_logger("permissions")
 MODES = PERMISSION_MODES
 DEFAULT_MODE = "ask"
 
-#: How long a held call waits for the person (owner, 2026-11-17).
+#: How long a held call waits for the person.
 ASK_TIMEOUT_SECONDS = 300.0
 #: How often the hook re-reads its request. A person's click is seen within this.
 POLL_SECONDS = 0.25

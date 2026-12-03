@@ -1,4 +1,4 @@
-"""Speech to text for the composer's mic, on this machine (docs/PLAN-CHAT-PARITY.md §4).
+"""Speech to text for the composer's mic, on this machine.
 
 Rules this module keeps:
 

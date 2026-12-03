@@ -1,5 +1,5 @@
 /**
- * Who is doing this work (Phase 2A).
+ * Who is doing this work.
  *
  * Agent / Provider / Account are three different things and the workspace has
  * to keep them apart: an agent is a registered worker, a provider account is the

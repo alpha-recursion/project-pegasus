@@ -1,8 +1,7 @@
 """Removing a project, with a backup first, and restoring one from that backup.
 
-Why this exists: a project could only be hidden or relocated, and guardrail 8
-(docs/PLAN-ACCOUNTS-AND-TIERS.md §4.1: one folder, one tier, hidden projects
-included) meant a repository opened as Personal before tiers existed could
+Why this exists: a project could only be hidden or relocated, and the rule
+"one folder, one tier" (hidden projects included) meant a repository opened as Personal before tiers existed could
 never be registered in Work. Removal is what frees the folder. Guardrail 1
 still holds: there is no "change tier". A removed project comes back only into
 the tier it left, and a project wanted in the other tier is registered fresh,

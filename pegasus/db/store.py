@@ -73,7 +73,7 @@ from ..models import (
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 SCHEMA_VERSION = 19
 
-#: How a chat's edits are decided (v19, plan phase 6). See pegasus/permissions.py.
+#: How a chat's edits are decided (v19). See pegasus/permissions.py.
 PERMISSION_MODES: tuple[str, ...] = ("ask", "auto", "plan")
 
 
@@ -129,7 +129,7 @@ class Store:
 
     def __init__(self, path: Path | str, tier: str = "personal") -> None:
         self.path = Path(path)
-        #: Which tier this database holds (docs/PLAN-ACCOUNTS-AND-TIERS.md). Work
+        #: Which tier this database holds. Work
         #: is a separate database file, so the tier is a property of the store,
         #: stamped on every project read from it - never a column a query could
         #: forget to filter on.
@@ -376,7 +376,7 @@ class Store:
         # turn ran on the CLI's shared login, which no account key names.
         13: ("ALTER TABLE message ADD COLUMN account_key TEXT",),
         # v14 -> v15: a chat chooses its account, and a native session belongs
-        # to the login it was made in (phase 3.5c). SQLite cannot change a
+        # to the login it was made in. SQLite cannot change a
         # UNIQUE constraint in place, so the session table is rebuilt.
         # Existing Claude sessions were made under the shared ~/.claude login,
         # which no account uses since 3.5a: resuming one in an account's folder
@@ -419,7 +419,7 @@ class Store:
             "ALTER TABLE thread ADD COLUMN title_source TEXT NOT NULL DEFAULT ''",
             "UPDATE thread SET title_source = 'first' WHERE title <> ''",
         ),
-        # v16 -> v17: the Gemini prompt coach (plan phase 4). One row per review,
+        # v16 -> v17: the Gemini prompt coach. One row per review,
         # and a per-chat switch for the automatic coach.
         16: (
             "ALTER TABLE thread ADD COLUMN coach TEXT NOT NULL DEFAULT ''",
@@ -449,13 +449,13 @@ class Store:
             )""",
             "CREATE INDEX IF NOT EXISTS idx_prompt_review_thread ON prompt_review(thread_id, id)",
         ),
-        # v17 -> v18: automatic fallback on a usage limit (plan phase 7). Off
+        # v17 -> v18: automatic fallback on a usage limit. Off
         # per chat by default; `fallback_model` overrides the setting's choice.
         17: (
             "ALTER TABLE thread ADD COLUMN fallback TEXT NOT NULL DEFAULT ''",
             "ALTER TABLE thread ADD COLUMN fallback_model TEXT",
         ),
-        # v18 -> v19: permission modes and held tool calls (plan phase 6).
+        # v18 -> v19: permission modes and held tool calls.
         # Existing chats keep 'auto', which is exactly how they behaved.
         18: (
             "ALTER TABLE thread ADD COLUMN permission_mode TEXT NOT NULL DEFAULT 'auto'",
@@ -870,7 +870,7 @@ class Store:
         scope: Iterable[tuple[str, ScopeMode]] = (),
         origin_thread_id: int | None = None,
     ) -> Task:
-        # The orchestration layer is Personal-only (owner's decision, 2026-11-14).
+        # The orchestration layer is Personal-only.
         # Refused here, the one place every task is born - the API, `spawn_task`,
         # adoption and the planner all come through it - so no caller can forget.
         if self.tier != "personal":

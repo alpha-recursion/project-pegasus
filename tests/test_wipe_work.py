@@ -1,4 +1,4 @@
-"""Wiping Work data (phase 3.5d), and usage that stays in its own tier.
+"""Wiping Work data, and usage that stays in its own tier.
 
 The wipe exists so leaving an employer leaves nothing behind - and it must
 never take anything with it that is not Work's: no repository, nothing

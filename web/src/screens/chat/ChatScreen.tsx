@@ -74,7 +74,7 @@ export default function ChatScreen() {
     toggleSidebar: () => void;
     sidebarMode: SidebarMode;
   }>();
-  // The chat list lives in the app sidebar now (docs/PLAN-CHAT-FIRST.md §4). It
+  // The chat list lives in the app sidebar now. It
   // is visible only when the sidebar is expanded; otherwise the header offers
   // the sidebar toggle in its place.
   const threadsShown = sidebarMode === "expanded";
@@ -167,7 +167,7 @@ function ThreadView({
   useEffect(() => setQueue([]), [threadRef]);
   const [checksOpen, setChecksOpen] = useState(false);
   const [fallbackOpen, setFallbackOpen] = useState(false);
-  // One pane open at a time, remembered across chats (docs/PLAN-CHAT-FIRST.md §6).
+  // One pane open at a time, remembered across chats.
   const [paneState, setPaneState] = usePersistentState<"none" | PaneKind>("pegasus.chat.pane", "none");
   const pane: PaneKind | null = paneState === "none" ? null : paneState;
   const [diffPath, setDiffPath] = useState<string | null>(null);

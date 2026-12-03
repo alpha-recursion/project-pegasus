@@ -13,7 +13,7 @@ const OTHER: Record<string, string> = { claude_code: "gemini_cli", gemini_cli: "
 export const fallbackKey = (project: string, ref: string) => `p:${project}:fallback:${ref}`;
 
 /**
- * Automatic fallback on a usage limit, for one chat (plan phase 7). Off by
+ * Automatic fallback on a usage limit, for one chat. Off by
  * default. Everything it shows is the backend's: whether it can work here
  * (never in Work projects, which have no Gemini), and which model each
  * direction continues on. It switches models, never accounts.

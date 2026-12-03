@@ -1,7 +1,7 @@
-"""Durable project memory (README §12).
+"""Durable project memory.
 
 The hard question this layer answers is not how to store a fact but which facts
-deserve storing and who is allowed to write one. §12.2 gives five rules, and every
+deserve storing and who is allowed to write one. There are five rules, and every
 test below states one of them rather than describing the implementation:
 
   * memory is written by verified tasks, never mid-run;
@@ -65,7 +65,7 @@ def complete(store, task_id):
 
 
 # ---------------------------------------------------------------------------
-# Write authority (§12.2)
+# Write authority
 # ---------------------------------------------------------------------------
 
 
@@ -100,7 +100,7 @@ def test_an_empty_statement_is_refused(store, project):
 
 
 def test_harvest_turns_a_completed_tasks_decisions_into_memory(store, project, agent):
-    """The `decision` table already holds what §12.1 says deserves remembering, and
+    """The `decision` table already holds what deserves remembering, and
     it was captured live rather than asked for afterwards."""
     task = make_task(store, project)
     for state in (TaskState.PLANNED, TaskState.READY, TaskState.ASSIGNED):
@@ -192,7 +192,7 @@ def test_a_revoked_entry_does_not_come_back_in_search(store, project):
 
 
 # ---------------------------------------------------------------------------
-# Contradictions (§12.2)
+# Contradictions
 # ---------------------------------------------------------------------------
 
 
@@ -232,7 +232,7 @@ def test_saying_the_same_thing_twice_is_not_a_contradiction(store, project):
 
 
 # ---------------------------------------------------------------------------
-# Retrieval and the context packet (§7, §12.1)
+# Retrieval and the context packet
 # ---------------------------------------------------------------------------
 
 

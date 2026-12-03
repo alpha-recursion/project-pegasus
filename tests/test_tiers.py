@@ -1,4 +1,4 @@
-"""Personal and Work kept apart (phase 3.5b, docs/PLAN-ACCOUNTS-AND-TIERS.md).
+"""Personal and Work kept apart.
 
 Every test here tries to get something across the seal - a prompt onto the
 wrong login, a Work project into a Personal list, an attachment or a CLI

@@ -1,6 +1,5 @@
 /**
- * Per-machine preferences of the desktop app itself (docs/DESKTOP-PLAN.md,
- * phases 4 and 6): the global shortcut, start with Windows, notifications,
+ * Per-machine preferences of the desktop app itself: the global shortcut, start with Windows, notifications,
  * and one-time hints.
  *
  * Kept in the app's own userData folder, not in the engine's database: none of

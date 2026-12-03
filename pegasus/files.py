@@ -1,4 +1,4 @@
-"""The chat's read-only file viewer (docs/PLAN-CHAT-FIRST.md §6, the Files pane).
+"""The chat's read-only file viewer.
 
 Two questions only: which files does this repository have, and what is in one
 of them. Nothing here writes, and nothing here is offered to a model - this is

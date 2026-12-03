@@ -31,7 +31,7 @@ def client(store, project, pegasus_home):
 
 
 def test_the_models_endpoint_serves_the_registry(client):
-    """§8: the frontend asks the backend what models exist. A hardcoded list in
+    """The frontend asks the backend what models exist. A hardcoded list in
     React drifts on every provider release."""
     rows = client.get("/api/models").json()
 
@@ -181,7 +181,7 @@ def test_an_unknown_thread_is_a_404(client, project):
 
 def test_selecting_a_model_changes_only_the_model(client, store, project):
     """The endpoint that makes this a multi-model product. Posting it must not
-    create a new conversation - §11 is explicit that switching models keeps the
+    create a new conversation - the design is explicit that switching models keeps the
     thread."""
     ref = client.post(f"/api/projects/{project.name}/threads", json={}).json()["ref"]
     thread = store.thread_by_ref(project.id, ref)
@@ -622,7 +622,7 @@ def test_granting_requires_a_glob(client, project):
 
 
 # ---------------------------------------------------------------------------
-# Memory (phase 8)
+# Memory
 # ---------------------------------------------------------------------------
 
 

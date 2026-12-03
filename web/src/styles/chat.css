@@ -1122,7 +1122,7 @@
 .bubble .md + .msg-image,
 .bubble .msg-image + .md { margin-top: var(--s2); }
 
-/* ---------- Tool rows: one-line summaries, folded runs (phase 3) ---------- */
+/* ---------- Tool rows: one-line summaries, folded runs ---------- */
 .tool-head.is-toggle { cursor: pointer; }
 .tool-head.is-toggle:hover { background: var(--hover); }
 .tool-head .diff-stat { flex: none; font-size: 12px; }
@@ -1364,7 +1364,7 @@
   .chat-pane { width: 100%; border-left: 0; }
 }
 
-/* ---------- The Gemini prompt coach (plan phase 4) ---------- */
+/* ---------- The Gemini prompt coach ---------- */
 .composer-coach {
   width: 32px;
   height: 32px;
@@ -1463,7 +1463,7 @@
 .coach-marker-original { margin: 0 0 4px; white-space: pre-wrap; }
 .msg-user:has(.coach-marker) { flex-direction: column; align-items: flex-end; }
 
-/* ---------- Message actions: copy, edit, retry (parity pass) ---------- */
+/* ---------- Message actions: copy, edit, retry ---------- */
 .msg-actions {
   display: flex;
   gap: 2px;
@@ -1486,7 +1486,7 @@
 .msg-action:hover { background: var(--hover); color: var(--text); }
 .msg-user { flex-direction: column; align-items: flex-end; }
 
-/* ---------- Queued messages (parity pass) ---------- */
+/* ---------- Queued messages ---------- */
 .composer-queue { display: flex; flex-direction: column; gap: 4px; padding: var(--s2) var(--s3) 0; }
 .queue-item {
   display: flex;
@@ -1501,7 +1501,7 @@
 .queue-label { color: var(--text-muted); font-weight: var(--fw-medium); flex: none; }
 .queue-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ---------- Slash commands (parity pass) ---------- */
+/* ---------- Slash commands ---------- */
 .slash-menu {
   margin: var(--s2) var(--s2) 0;
   padding: 4px;
@@ -1528,7 +1528,7 @@
 .slash-desc { flex: 1; min-width: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .slash-source { flex: none; font-size: var(--fs-xs); color: var(--text-faint); }
 
-/* ---------- Mic (parity pass) ---------- */
+/* ---------- Mic ---------- */
 .composer-mic {
   height: 32px;
   min-width: 32px;
@@ -1547,7 +1547,7 @@
 .composer-mic.is-recording { background: var(--danger-soft); color: var(--danger-text); }
 .mic-time { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 
-/* ---------- Permission prompts and plan approval (plan phase 6) ---------- */
+/* ---------- Permission prompts and plan approval ---------- */
 .cchip.is-plan { color: var(--info-text); }
 .perm-stack { display: flex; flex-direction: column; gap: var(--s2); margin: var(--s2) var(--s2) 0; }
 .perm-card {
@@ -1596,7 +1596,7 @@
 .plan-approval .perm-icon { color: var(--accent-text); }
 .plan-approval .grow { flex: 1; min-width: 200px; }
 
-/* ---------- Terminal and Preview panes (plan phase 6) ---------- */
+/* ---------- Terminal and Preview panes ---------- */
 .chat-pane-terminal, .chat-pane-preview { width: clamp(380px, 46%, 760px); }
 .term-pane, .preview-pane { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .term-bar, .preview-bar {

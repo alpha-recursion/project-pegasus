@@ -1,8 +1,8 @@
 import type { DraftImage } from "./images";
 
 /*
- * Home starts a chat and sends its first message in one action
- * (docs/PLAN-CHAT-FIRST.md §5). Home owns no socket, so it does not send: it
+ * Home starts a chat and sends its first message in one action.
+ * Home owns no socket, so it does not send: it
  * creates the thread, leaves the text as that thread's draft, and marks it to
  * be sent once the chat screen is connected. The chat screen then sends it
  * exactly as if it had been typed there - so a refusal (not signed in, folder

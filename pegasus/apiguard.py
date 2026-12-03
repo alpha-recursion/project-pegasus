@@ -6,8 +6,7 @@ is also on localhost. With wildcard CORS and no credential, any page could call
 `127.0.0.1:8787` - grant a conversation write scope, start a chat turn that
 edits files, register a repository - and a WebSocket is not covered by CORS at
 all. A dashboard opened now and then made that a small window; a desktop app
-that keeps the engine running all day makes it permanent (docs/DESKTOP-PLAN.md,
-finding 1).
+that keeps the engine running all day makes it permanent.
 
 Three independent checks, because each closes a different door:
 

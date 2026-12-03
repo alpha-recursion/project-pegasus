@@ -81,7 +81,7 @@ export function usePersistentState<T extends string>(key: string, initial: T): [
 /*
  * Whether the frozen orchestration screens (tasks, review queue, schedule,
  * graph, activity, agents, logs) appear in the navigation. Off by default:
- * the product is chat-first (docs/PLAN-CHAT-FIRST.md). The routes keep working
+ * the product is chat-first. The routes keep working
  * either way; this only decides what is offered. One shared value so the
  * Settings switch updates the sidebar, top bar and palette at once.
  */

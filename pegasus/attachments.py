@@ -116,7 +116,7 @@ def thread_dir(thread_id: int, tier: str = "personal") -> Path:
 
     Per tier because thread ids are per database: Personal thread 5 and Work
     thread 5 are different conversations, and one folder for both would hand a
-    Work picture to a Personal turn (docs/PLAN-ACCOUNTS-AND-TIERS.md §5)."""
+    Work picture to a Personal turn."""
     return config.tier_home(tier) / "attachments" / str(thread_id)
 
 

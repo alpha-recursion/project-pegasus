@@ -8,7 +8,7 @@ import { Spinner } from "../../components/ui/Feedback";
 import { useToast } from "../../components/ui/Toast";
 
 /**
- * The Gemini prompt coach (docs/PLAN-CHAT-FIRST.md §7).
+ * The Gemini prompt coach.
  *
  * The page decides nothing about prompts: whether a draft is weak, whether the
  * coach may run here, and what the refined prompt says are all the backend's

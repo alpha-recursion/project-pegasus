@@ -1,7 +1,7 @@
 /**
  * The model selector.
  *
- * Two rules, both from the product direction and both easy to get wrong:
+ * Two rules, both easy to get wrong:
  *
  * **The list comes from the backend.** No model names, prices or capabilities
  * are written here - they arrive from `/api/models`, so adding a model is a row

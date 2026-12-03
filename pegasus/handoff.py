@@ -107,7 +107,7 @@ def _verification_lines(verification: Verification | None) -> list[str]:
 
 
 def render(package: HandoffPackage) -> str:
-    """Render the fixed §19 contents as compact Markdown for people.
+    """Render the fixed handoff contents as compact Markdown for people.
 
     The explicitly excluded sources (conversation events, old prompts and full
     repository/diff contents) are never read here, rather than merely omitted at

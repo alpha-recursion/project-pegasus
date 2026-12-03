@@ -1,10 +1,10 @@
 /**
  * What is running and what needs a person, asked of the engine every few
- * seconds (docs/DESKTOP-PLAN.md, phase 4).
+ * seconds.
  *
  * Polled from the main process, not the page: a window hidden in the tray is
  * throttled, and a notification decided in page JavaScript would arrive late
- * exactly when the person is not looking (plan, finding 8).
+ * exactly when the person is not looking.
  *
  * The watcher decides nothing about tasks. `/api/status` is composed of the same
  * `attention` the Review queue shows, so a notification can only ever name

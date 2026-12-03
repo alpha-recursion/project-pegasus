@@ -1,5 +1,5 @@
 /**
- * Execution, in the user's language (Phase 2C).
+ * Execution, in the user's language.
  *
  * The previous primary view of execution was an eight-row table of `CRASH`,
  * `QUOTA_LIMIT`, `SUCCESS` and `result: success`. Those are the orchestrator's

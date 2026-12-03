@@ -1,4 +1,4 @@
-"""Dependencies and file conflicts as one graph (README §9).
+"""Dependencies and file conflicts as one graph.
 
 The tests state the rules rather than the implementation: what counts as an
 overlap, what a cycle must do, and - the one that matters most - that resolving a
@@ -135,7 +135,7 @@ def test_refresh_records_one_edge_per_pair(store, project):
 
 
 def test_refresh_clears_a_conflict_that_stopped_being_true(store, project):
-    """The graph is mutable in both directions (§9.1)."""
+    """The graph is mutable in both directions."""
     one = make(store, project, "one", "src/api/**")
     two = make(store, project, "two", "src/api/**")
     graph = TaskGraph(store, project)

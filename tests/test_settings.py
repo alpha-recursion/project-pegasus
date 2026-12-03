@@ -1,4 +1,4 @@
-"""The settings layer: value-aware warnings (Phase 3 P1-2).
+"""The settings layer: value-aware warnings.
 
 `SettingSpec.warning` is written once at import time and can only describe a
 setting in general ("turning this off is risky"). Shell scope's risk lives in

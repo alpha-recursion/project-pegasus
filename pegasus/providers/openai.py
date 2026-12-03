@@ -13,7 +13,7 @@ What is different, and handled here:
   arguments are a JSON *string*, not an object.
 - **Reasoning is not returned.** The reasoning models think, bill for it, and do
   not hand back the content. There is therefore no `THINKING_DELTA` from this
-  provider - inventing one would fabricate reasoning, which §7 rules out.
+  provider - inventing one would fabricate reasoning, which the design rules out.
 """
 
 from __future__ import annotations

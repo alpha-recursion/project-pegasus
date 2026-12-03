@@ -1,4 +1,4 @@
-"""Choosing the account a chat answers as (phase 3.5c, docs/PLAN-ACCOUNTS-AND-TIERS.md §4.2).
+"""Choosing the account a chat answers as.
 
 The rules under test: a switch is manual and stays inside the tier; a native
 session belongs to the login that made it, so another account never resumes

@@ -1,4 +1,4 @@
-"""Pinning, who named a chat, and the model-written title (docs/PLAN-CHAT-PARITY.md).
+"""Pinning, who named a chat, and the model-written title.
 
 The rules worth guarding: a name a person typed is never replaced by an
 automatic one, a pin is a plain toggle, and a title is only ever requested

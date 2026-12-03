@@ -464,7 +464,7 @@ CREATE TABLE thread (
     -- whole conversation, and it is ignored the moment the model changes -
     -- at which point PEGASUS's stored history is what carries the thread across.
     provider_session    TEXT,
-    -- The AI account this chat answers as (schema v15, phase 3.5c). NULL means
+    -- The AI account this chat answers as (schema v15). NULL means
     -- the tier's default. Only consulted while the chat's model belongs to the
     -- account's provider; the tier seal still decides whether it may answer.
     account_key         TEXT,
@@ -474,12 +474,12 @@ CREATE TABLE thread (
     -- The automatic prompt coach in this chat (v17): '' follows the global
     -- setting, 'off' turns the automatic coach off here. The button still works.
     coach               TEXT NOT NULL DEFAULT '',
-    -- Automatic fallback on a usage limit (v18, plan phase 7): '' off, 'on' on.
+    -- Automatic fallback on a usage limit (v18): '' off, 'on' on.
     -- Switches *models*, never accounts. `fallback_model` is this chat's own
     -- choice; NULL follows the `fallback_from_*` setting for the failing vendor.
     fallback            TEXT NOT NULL DEFAULT '',
     fallback_model      TEXT,
-    -- How edits are decided in this chat (v19, plan phase 6): 'ask' (inside the
+    -- How edits are decided in this chat (v19): 'ask' (inside the
     -- grants they go ahead, anything else pauses for the person), 'auto' (inside
     -- the grants they go ahead, anything else is refused) or 'plan' (no edit to
     -- the repository; the model answers with a plan). Chats created before v19
@@ -492,7 +492,7 @@ CREATE TABLE thread (
 
 CREATE INDEX idx_thread_live ON thread(project_id, archived_at, updated_at);
 
--- A tool call held for the person's answer (schema v19, plan phase 6).
+-- A tool call held for the person's answer (schema v19).
 --
 -- Written by `pegasus scope hook` when a chat in Ask mode reaches for an edit
 -- or a command its grants do not cover, and read back by the same hook until
@@ -518,7 +518,7 @@ CREATE TABLE permission_request (
 
 CREATE INDEX idx_permission_request_thread ON permission_request(thread_id, status, id);
 
--- One review of a draft by the Gemini prompt coach (schema v17, plan phase 4).
+-- One review of a draft by the Gemini prompt coach (schema v17).
 --
 -- Not a message: the coach's questions and the person's answers never enter the
 -- transcript, and Claude receives only the prompt that was finally sent. This
@@ -569,8 +569,7 @@ CREATE TABLE message (
     content             TEXT NOT NULL DEFAULT '[]',-- JSON: normalized ContentBlock[]
     model_key           TEXT,                      -- NULL for USER and SYSTEM
     provider            TEXT,
-    -- The AI account that answered (schema v14, docs/PLAN-ACCOUNTS-AND-TIERS.md
-    -- guardrail 5). Plain string, no foreign key: accounts live in a registry
+    -- The AI account that answered (schema v14). Plain string, no foreign key: accounts live in a registry
     -- file, and history outlives a removed one.
     account_key         TEXT,
     state               TEXT NOT NULL DEFAULT 'COMPLETED',  -- TurnState

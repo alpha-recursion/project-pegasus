@@ -5,7 +5,7 @@ a token: it asks the CLI whether it is signed in, and when it is not, it starts
 the CLI's *own* sign-in flow - which opens the person's browser at the vendor's
 page - and watches until the CLI says it worked.
 
-**Accounts, not providers** (docs/PLAN-ACCOUNTS-AND-TIERS.md, phase 3.5a). Claude
+**Accounts, not providers**. Claude
 Code keeps one login per config folder, so holding several logins means
 holding several folders. Each account is a row in a small registry
 (`<tier home>/accounts/registry.json`) with a login folder of its own beside it,
@@ -17,8 +17,7 @@ shares `~/.claude` with the Claude desktop app and terminals; whether that
 sharing caused the observed sign-outs is a hypothesis, not established.
 
 agy has no equivalent setting that has been verified, so the Gemini account
-uses agy's own login (`own_folder` False). There is no Work-tier Gemini (owner's
-decision, 2026-11-14).
+uses agy's own login (`own_folder` False). There is no Work-tier Gemini.
 
 An account belongs to one tier for its whole life. `account_for_turn` is the
 one rule that decides which account a turn in a project of a given tier may
@@ -75,7 +74,7 @@ PROVIDER_LABEL = {"claude_code": "Claude Code", "gemini_cli": "Gemini (Antigravi
 #: Variables that would make a `claude` process use some login other than the
 #: account's own folder. Dropped for every account, and reported, because an
 #: account that silently answered as somebody else is the failure tiers exist
-#: to prevent (guardrail 7). `without_parent_session` deliberately *keeps* these
+#: to prevent. `without_parent_session` deliberately *keeps* these
 #: for the frozen task adapter; accounts do not.
 CLAUDE_OVERRIDES: tuple[str, ...] = (
     "ANTHROPIC_API_KEY",
@@ -216,7 +215,7 @@ def get(ref: str) -> Account:
 
 def default_for(provider: str, tier: str = "personal") -> Account | None:
     """The account a provider's turns use when nothing chose another: the first
-    one of that provider in the tier. Per-thread choice is phase 3.5c."""
+    one of that provider in the tier. A chat may choose another."""
     for a in list_accounts(tier):
         if a.provider == provider:
             return a
@@ -319,13 +318,13 @@ def account_for_turn(provider: str | None, tier: str, chosen: str | None = None)
       Personal, as it always was; refused in Work.
     - Returns None only for an API provider in Personal (and for no provider).
 
-    `chosen` is the account a chat picked (phase 3.5c). It is used only while
+    `chosen` is the account a chat picked. It is used only while
     the chat's provider is that account's; it must be in the project's tier or
     the turn is refused, exactly as a default would be. A chosen account that
     has since been removed is refused, never quietly replaced by the default:
     that would change who answers without anybody deciding it.
 
-    No setting, flag or argument relaxes this (guardrail 3). It is asked before
+    No setting, flag or argument relaxes this. It is asked before
     any prompt is built.
     """
     if provider is None:
@@ -797,8 +796,7 @@ def _logout(account: Account) -> None:
 
 def sign_out(ref: str) -> AccountStatus:
     """Sign one account out, running `claude auth logout` against its own folder.
-    That this leaves `~/.claude` untouched is expected but NOT yet verified
-    (docs/PLAN-ACCOUNTS-AND-TIERS.md §9 lists it as unverified)."""
+    That this leaves `~/.claude` untouched is expected but NOT yet verified."""
     account = get(ref)
     if account.provider != "claude_code":
         raise ValueError("sign out of agy from inside agy itself")

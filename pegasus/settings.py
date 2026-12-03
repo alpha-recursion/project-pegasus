@@ -276,7 +276,7 @@ SPECS: tuple[SettingSpec, ...] = (
             "commands that smuggle code through an argument, while still allowing the "
             "project's own tests to run. 'strict' additionally refuses programs that "
             "could write anywhere - which includes the test runner. 'off' removes the "
-            "boundary. None of the three is a sandbox; see docs/BASH-SCOPE.md."
+            "boundary. None of the three is a sandbox."
         ),
         group="safety",
         type="choice",
@@ -399,7 +399,7 @@ def _warning_for(spec: SettingSpec, value: Any) -> str:
     `spec.warning` alone can only ever describe "changing this is risky" - it
     is written once, at import time, with no current value in scope. Shell
     scope's risk is the opposite shape: `guarded` and `strict` are both a
-    boundary, `off` is none at all (docs/BASH-SCOPE.md), so the warning only
+    boundary, `off` is none at all, so the warning only
     belongs on the project that is actually running with `off` right now, not
     on the field in general.
     """

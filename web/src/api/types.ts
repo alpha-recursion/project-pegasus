@@ -602,7 +602,7 @@ export interface SettingDef {
   developer_only: boolean;
   warning: string | null;
   read_by: string | string[] | null;
-  /** For type "model": the enabled models it may name (phase 7's fallback settings). */
+  /** For type "model": the enabled models it may name (the fallback settings). */
   model_choices?: { key: string; display_name: string }[];
 }
 
@@ -843,7 +843,7 @@ export interface Thread {
   fallback?: "" | "on";
   /** This chat's own fallback model; null follows the setting. */
   fallback_model?: string | null;
-  /** How edits are decided here (schema v19, plan phase 6). */
+  /** How edits are decided here (schema v19). */
   permission_mode?: PermissionMode;
   created_at: string;
   updated_at: string;
@@ -921,7 +921,7 @@ export interface ThreadDetail {
   coach_reviews?: CoachReview[];
 }
 
-/* ---------- The Gemini prompt coach (plan phase 4) ---------- */
+/* ---------- The Gemini prompt coach ---------- */
 
 export interface CoachQuestion {
   id: string;
@@ -1049,7 +1049,7 @@ export type TurnEvent =
   | { type: "error"; detail: string; info?: ErrorInfo }
   | { type: "stopped"; paused: boolean }
   | { type: "turn_end"; messages: Message[]; usage: ThreadUsage }
-  // A usage limit: the turn starts again on the other vendor's model (phase 7).
+  // A usage limit: the turn starts again on the other vendor's model.
   | { type: "fallback"; note: string; from_model: string; to_model: string; from_provider: string; to_provider: string }
   | { type: "ignored" };
 
@@ -1078,7 +1078,7 @@ export interface FileContent {
   text: string | null;
 }
 
-/** GET /api/projects/{p}/threads/{ref}/fallback - automatic fallback in one chat (phase 7). */
+/** GET /api/projects/{p}/threads/{ref}/fallback - automatic fallback in one chat. */
 export interface FallbackView {
   available: boolean;
   /** Why it cannot be on here (a Work project), when it cannot. */

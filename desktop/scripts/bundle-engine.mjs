@@ -1,9 +1,9 @@
-// Build the engine the installer ships (docs/DESKTOP-PLAN.md, phase 7):
+// Build the engine the installer ships:
 //
 //   build/engine/python/     a standalone CPython with Pegasus installed into it
 //   build/engine/web-dist/   the built dashboard
 //
-// A *real* interpreter, not a frozen exe and not a venv (plan, finding 2):
+// A *real* interpreter, not a frozen exe and not a venv:
 // PEGASUS starts its scope hook and every detached run as
 // `sys.executable -m pegasus`, which a frozen exe cannot do, and a venv's
 // python.exe on Windows is a launcher that runs the real interpreter as a child.

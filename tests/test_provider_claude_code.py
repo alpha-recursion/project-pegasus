@@ -247,7 +247,7 @@ def test_the_catalog_declares_the_levels_the_cli_takes():
 
 
 def test_settings_bring_the_permission_mode_with_them():
-    """Load-bearing, and the subject of docs/CLAUDE-CODE-BOUNDARY.md: under the
+    """Load-bearing: under the
     CLI's default rules a write is refused by Claude Code before PEGASUS's hook
     is consulted, which looks like enforcement and is not ours."""
     wire = ClaudeCodeProvider().to_wire(
@@ -366,7 +366,7 @@ def test_text_deltas_arrive_as_deltas():
 
 
 def test_only_real_reasoning_becomes_thinking():
-    """§7: never fabricate reasoning. A `thinking_delta` is the runtime telling
+    """Never fabricate reasoning. A `thinking_delta` is the runtime telling
     us the model reasoned; a status line is not, and must not wear the label."""
     thinking = feed(_StreamParser(), THINKING_DELTA)
     status = feed(_StreamParser(), STATUS)

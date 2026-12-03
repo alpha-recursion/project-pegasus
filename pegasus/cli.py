@@ -707,7 +707,7 @@ def plan(
 ) -> None:
     """Decompose work into tasks, by running a planner as a task.
 
-    The planner is not privileged machinery (README §8.1): it gets a worktree, a
+    The planner is not privileged machinery: it gets a worktree, a
     budget, a run and an event log like any other task, so planning is inspectable,
     interruptible and chargeable. Its write scope is the plan file and nothing
     else, and its read scope is the repository - it can look at everything and
@@ -778,7 +778,7 @@ def schedule(
 ) -> None:
     """Show - or launch - the set of tasks that may safely start right now.
 
-    Safe parallelism, not maximum parallelism (§10): the frontier is what survives
+    Safe parallelism, not maximum parallelism: the frontier is what survives
     dependencies, file conflicts, per-account provider capacity, the machine's own
     cap, and the global breaker. Everything it will not schedule is listed with the
     reason, because "nothing started" without an explanation is the failure that
@@ -840,7 +840,7 @@ def memory_add(
 ) -> None:
     """Record something the repository cannot tell the next agent.
 
-    Only what is *not* re-derivable from the code belongs here (README §12.1):
+    Only what is *not* re-derivable from the code belongs here:
     why an approach was chosen, what was tried and rejected, a constraint with no
     visible cause. Which files implement a feature is recomputed, because a stale
     answer to that is worse than no answer.
@@ -1037,7 +1037,7 @@ def memory_revoke(
 
 @memory_app.command("conflicts")
 def memory_conflicts(project: ProjectOpt = None) -> None:
-    """List contradicting pairs. Surfaced rather than resolved (§12.2)."""
+    """List contradicting pairs. Surfaced rather than resolved."""
     store = _store()
     proj = _resolve_project(store, project)
     seen: set[tuple[int, int]] = set()
@@ -1069,7 +1069,7 @@ def task_reopen(
 ) -> None:
     """Reopen a task, revoking what it taught the project.
 
-    Completion is reversible (§18), and §12.2 is explicit that reverting, reopening
+    Completion is reversible, and the memory rules are explicit that reverting, reopening
     or superseding a task revokes the memory it produced: if the work no longer
     stands, neither does the reasoning behind it.
     """
@@ -2178,7 +2178,7 @@ def scope_show(
         ShellPolicy.OFF.value: "shell commands are not checked at all",
         ShellPolicy.GUARDED.value: (
             "shell writes it can see are checked; an unbounded program's own "
-            "writes are not (docs/BASH-SCOPE.md)"
+            "writes are not"
         ),
         ShellPolicy.STRICT.value: "any command whose writes cannot be bounded is refused",
     }.get(policy, "unrecognized; falling back to guarded")

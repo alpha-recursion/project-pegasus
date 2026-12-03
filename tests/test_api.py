@@ -1,7 +1,7 @@
-"""The dashboard's backend (README §15, §20).
+"""The dashboard's backend.
 
 Two things are worth testing here and one thing is not. Worth testing: that each
-endpoint answers the §20 question it exists for, and that the one mutation goes
+endpoint answers the question it exists for, and that the one mutation goes
 through the pipeline rather than around it. Not worth testing: that FastAPI can
 serialize a dict.
 """

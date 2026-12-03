@@ -36,7 +36,7 @@ export function PlusMenu({
   onReviewChanges: () => void;
   /** The automatic prompt coach in this chat, when the coach can run here. */
   coachAuto?: { on: boolean; set: (on: boolean) => void };
-  /** Opens the usage-limit fallback settings for this chat (phase 7). */
+  /** Opens the usage-limit fallback settings for this chat. */
   onFallback?: () => void;
   fallbackOn?: boolean;
 }) {

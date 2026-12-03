@@ -1,7 +1,7 @@
 """The model registry: which models exist, and which can actually answer.
 
 One place where model rows come from, so the UI never carries a hardcoded list
-and adding a model is a row rather than a release (§8 of the product direction).
+and adding a model is a row rather than a release.
 
 The registry answers two different questions, and keeping them apart matters:
 

@@ -1,5 +1,5 @@
 /**
- * The PEGASUS desktop shell (docs/DESKTOP-PLAN.md, phases 2-6).
+ * The PEGASUS desktop shell.
  *
  * A native window around the dashboard the engine already serves. The shell
  * owns the window, the engine process and OS integration - nothing else.
@@ -62,7 +62,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(boot);
 }
 
-// Windows notifications are attributed by this id, not by the exe name (plan, finding 7).
+// Windows notifications are attributed by this id, not by the exe name.
 app.setAppUserModelId(APP_ID);
 
 function redact(url: string): string {
@@ -136,7 +136,7 @@ function openExternally(url: string): void {
 }
 
 /**
- * The title bar is the web app's own top bar (phase 3). The native frame is
+ * The title bar is the web app's own top bar. The native frame is
  * hidden, but the window buttons stay Windows' own through `titleBarOverlay`:
  * drawing them in HTML would lose the Windows 11 snap-layout flyout on the
  * maximize button, and every native hover/press nuance with it.
@@ -181,7 +181,7 @@ function createWindow(): BrowserWindow {
   window.once("ready-to-show", () => {
     if (!stayHidden) window.show();
   });
-  // Closing the window hides it to the tray (phase 4): PEGASUS supervises work
+  // Closing the window hides it to the tray: PEGASUS supervises work
   // that runs for hours, and closing a window is not a decision to stop
   // watching it. Quitting is the tray's "Quit Pegasus", which asks first.
   window.on("close", (event) => {
@@ -326,7 +326,7 @@ function registerLinks(): void {
 interface DoctorCheck { key: string; label: string; ok: boolean; required: boolean; detail: string; fix: string }
 
 /**
- * Run the system check once per launch, in the background (plan, finding 11),
+ * Run the system check once per launch, in the background,
  * and speak up only when something *required* fails. The hook gets its own
  * words: if it cannot launch, Claude Code chats would write with no boundary
  * at all, and that is not a thing to leave in a settings page.
@@ -470,7 +470,7 @@ async function boot(): Promise<void> {
 
   ipcMain.handle("engine:status", () => engine.status);
   ipcMain.handle("window:title-bar-colors", (event, color: unknown, symbolColor: unknown) => {
-    // The page is untrusted (plan, finding 9): accept two plain hex colours and
+    // The page is untrusted: accept two plain hex colours and
     // nothing else, and only for the window that asked.
     if (typeof color !== "string" || typeof symbolColor !== "string") return;
     if (!HEX.test(color) || !HEX.test(symbolColor)) return;
@@ -480,7 +480,7 @@ async function boot(): Promise<void> {
   });
   ipcMain.handle("dialog:pick-folder", async (event, title: unknown) => {
     // A real folder dialog, in front of the window that asked - replacing the
-    // engine's tkinter picker, which opened behind it (plan, finding 6).
+    // engine's tkinter picker, which opened behind it.
     const window = BrowserWindow.fromWebContents(event.sender);
     const options = {
       title: typeof title === "string" && title.length < 120 ? title : "Choose a folder",

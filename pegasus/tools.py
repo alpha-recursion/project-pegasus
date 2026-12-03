@@ -28,8 +28,8 @@ confidently about the half it did not see.
 
 What is *not* here: containment. Scope enforcement decides what a command can be
 *shown* to write; an unbounded program's internal writes are invisible to any
-amount of static analysis. See docs/BASH-SCOPE.md - that limitation is inherited
-exactly as written, and this layer does not narrow or widen it.
+amount of static analysis (see `pegasus/shellscope.py`). That limitation is
+inherited exactly as written, and this layer does not narrow or widen it.
 """
 
 from __future__ import annotations
@@ -333,7 +333,7 @@ class ToolGateway:
     def _deny(self, tool: str, target: str, reason: str) -> ToolOutcome:
         """Record a refusal and phrase it for the model.
 
-        Recorded for the same reason a task's denial is (§10.1): reaching out of
+        Recorded for the same reason a task's denial is: reaching out of
         scope is a signal, and where it was reached from does not change what it
         says. The message names what would unblock it, because the person
         reading the transcript is the one who can grant it.
@@ -653,7 +653,7 @@ class ToolGateway:
     def _tool_remember(self, args: dict[str, Any]) -> ToolOutcome:
         """Propose a durable fact. It is not memory until a person agrees.
 
-        §12.2 forbids an agent mid-run writing facts about its own work, because
+        The memory rules forbid an agent mid-run writing facts about its own work, because
         a confident wrong entry poisons every future context packet. It does not
         forbid memory *originating* in a conversation - a person stating
         something durable there is the same act as `pegasus memory add`, and the

@@ -1,4 +1,4 @@
-"""AI accounts with login folders of their own (phase 3.5a, docs/PLAN-ACCOUNTS-AND-TIERS.md).
+"""AI accounts with login folders of their own.
 
 Each test states a guardrail and tries to break it. None of them runs a real
 CLI: the autouse fixture in conftest.py replaces every status probe, and the

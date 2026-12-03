@@ -32,7 +32,7 @@ function accelerator(e: KeyboardEvent): string | null {
 }
 
 /**
- * The desktop app's own preferences (docs/DESKTOP-PLAN.md, phase 6). Shown only
+ * The desktop app's own preferences. Shown only
  * inside the app: a browser has no global shortcut, tray or login item.
  */
 export function DesktopSettings() {

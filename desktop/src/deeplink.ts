@@ -1,5 +1,5 @@
 /**
- * `pegasus://` links (docs/DESKTOP-PLAN.md, phase 6).
+ * `pegasus://` links.
  *
  * A link is an instruction from *outside* the app - a document, a chat
  * message, a web page - so it is translated, never followed: only these shapes

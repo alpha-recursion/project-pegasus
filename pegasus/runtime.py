@@ -25,7 +25,8 @@ reads grants from the database on every call, so a grant revoked mid-process
 still takes effect on the next tool call. Gemini CLI stays advisory, with the
 current grants restated on every turn as before.
 
-Stop semantics differ by provider and are stated in docs/RUNTIME-SESSIONS.md.
+Stop semantics differ by provider: Claude Code can interrupt a turn and keep its
+process; agy cannot, so its process is stopped and the next turn resumes.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 /**
- * The tray icon and its menu (docs/DESKTOP-PLAN.md, phase 4).
+ * The tray icon and its menu.
  *
  * The menu is a view of `Watcher.status` and nothing else: every row is a task
  * the engine reported, and every action posts to the same endpoints the

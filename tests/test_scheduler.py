@@ -1,4 +1,4 @@
-"""Safe parallelism (README §10, §9.2).
+"""Safe parallelism.
 
 The scheduler's whole job is the *intersection* of five limits, so the tests are
 one per limit plus the cases where two of them interact. What each asserts is that
@@ -124,7 +124,7 @@ def test_a_task_conflicting_with_running_work_waits(store, project, agent):
 
 
 # ---------------------------------------------------------------------------
-# Provider capacity (§10.2)
+# Provider capacity
 # ---------------------------------------------------------------------------
 
 

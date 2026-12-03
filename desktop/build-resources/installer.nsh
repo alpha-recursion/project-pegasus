@@ -1,5 +1,5 @@
-; Register pegasus:// for this user at install, and remove it at uninstall
-; (docs/DESKTOP-PLAN.md, phase 6/7). electron-builder's `protocols` setting did
+; Register pegasus:// for this user at install, and remove it at uninstall.
+; electron-builder's `protocols` setting did
 ; not write the key for a per-user NSIS install, and registering from the app at
 ; runtime would leave a key behind that nothing cleans up.
 

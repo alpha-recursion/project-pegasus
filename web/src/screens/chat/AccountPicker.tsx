@@ -5,7 +5,7 @@ import { Popover, MenuItem, MenuLabel } from "../../components/ui/Popover";
 import { ConfirmDialog } from "../../components/ui/Dialog";
 
 /**
- * Which of this tier's Claude accounts answers the chat (phase 3.5c). Shown only
+ * Which of this tier's Claude accounts answers the chat. Shown only
  * when there is a choice - the tier holds more than one Claude account and the
  * chat is on a Claude model - so most chats never see it.
  *

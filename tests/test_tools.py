@@ -213,7 +213,7 @@ def test_read_only_git_is_allowed(gateway):
 def test_running_the_projects_tests_is_not_refused(store, project, thread, pegasus_home):
     """`guarded` allows an unbounded program on purpose: refusing it would mean
     the model cannot run the project's tests, which is most of the value. The
-    gap is documented in docs/BASH-SCOPE.md, not accidental."""
+    gap is documented in pegasus/shellscope.py, not accidental."""
     gateway = ToolGateway.for_thread(store, project, thread)
     assert gateway.execute("terminal", {"command": "echo pretend-tests"}).is_error is False
 

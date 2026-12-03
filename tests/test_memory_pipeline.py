@@ -44,7 +44,7 @@ def test_a_decision_recorded_during_a_run_survives_it(store, project):
 
 
 def test_nothing_becomes_memory_until_the_task_is_verified(store, project):
-    """§12.2: an agent mid-run is an unreliable narrator about its own work, so
+    """An agent mid-run is an unreliable narrator about its own work, so
     its reasoning is held until the checks have passed."""
     task = store.create_task(project.id, "work")
     decide(store, task, "chose approach A", "because B deadlocks")

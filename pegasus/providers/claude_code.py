@@ -41,8 +41,8 @@ in one block at the end.
 **Claude Code runs its own tools.** They do not pass through PEGASUS's
 `ToolGateway`. Scope is still enforced, but by a different mechanism: the
 `PreToolUse` hook installed below calls back into `pegasus scope hook`, which
-decides against the *same* `ScopePolicy` the gateway uses. Read
-`docs/CLAUDE-CODE-BOUNDARY.md` before changing any of this - the distinction
+decides against the *same* `ScopePolicy` the gateway uses. Before changing any of
+this, note that the distinction
 between "PEGASUS decided this" and "PEGASUS's gateway executed this" is precise and
 must not be blurred in either direction.
 """
@@ -258,7 +258,7 @@ class ClaudeCodeProvider(CliModelClient):
             # what makes the refusal PEGASUS's own decision rather than a
             # coincidence of configuration.
             #
-            # Plan mode (plan phase 6) is the CLI's own `plan` mode, so the model
+            # Plan mode is the CLI's own `plan` mode, so the model
             # gets Claude Code's planning behaviour. The hook still decides every
             # hooked call in it - PEGASUS refuses the edits, with its own reason -
             # because a hook's allow would otherwise carry straight through.

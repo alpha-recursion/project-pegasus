@@ -205,7 +205,7 @@ def test_health_reports_the_serving_pid(pegasus_home):
 
 
 def test_the_engine_notices_its_supervisor_exiting():
-    """The desktop shell's engine must not outlive the shell (plan, finding 5)."""
+    """The desktop shell's engine must not outlive the shell."""
     import subprocess
     import sys
     import threading

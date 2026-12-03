@@ -1,4 +1,4 @@
-"""Decomposition (README §8, §8.1).
+"""Decomposition.
 
 Two claims are under test. The structural one: the planner is a task, with a
 worktree, a budget, a run and a read-only view of the repository. And the
@@ -51,7 +51,7 @@ def write_plan(path: Path, tasks: list[dict]) -> Path:
 
 
 # ---------------------------------------------------------------------------
-# The planner is a task (§8.1)
+# The planner is a task
 # ---------------------------------------------------------------------------
 
 
@@ -167,7 +167,7 @@ def test_a_plan_carries_risk_and_read_scope_through(tmp_path):
 
 
 def test_proposals_enter_discovered_and_wait_for_promotion(store, project, agent, tmp_path):
-    """Planning is a suggestion; scheduling it is a decision (§9.1)."""
+    """Planning is a suggestion; scheduling it is a decision."""
     write_plan(tmp_path, [
         {"title": "backend", "scope": ["src/backend.py"]},
         {"title": "frontend", "scope": ["src/frontend.py"]},
