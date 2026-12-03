@@ -1,7 +1,7 @@
 """Startup reconciliation: making the database agree with reality again.
 
-Git owns the code and SQLite owns orchestration state, and that seam desyncs
-(README section 18.2). If the orchestrator dies while four agents are running, the
+Git owns the code and SQLite owns orchestration state, and that seam desyncs.
+If the orchestrator dies while four agents are running, the
 database still claims four tasks are RUNNING while reality holds four orphaned
 processes, or none. Nothing downstream can work that out for itself: a scheduler
 reading `RUNNING` will not start the task, and `pegasus continue` will refuse it,
@@ -275,7 +275,7 @@ class Reconciler:
     def _dependencies(self, report: ReconcileReport) -> None:
         """A BLOCKED task whose dependencies all completed is a stale record.
 
-        This starts nothing - scheduling is step 19. It only stops the graph
+        This starts nothing - scheduling is the scheduler's. It only stops the graph
         claiming a task is waiting for work that has already finished, which is the
         same class of desync as a run that claims to be alive.
         """

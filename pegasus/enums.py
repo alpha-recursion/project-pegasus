@@ -11,7 +11,7 @@ from enum import StrEnum
 
 
 class TaskState(StrEnum):
-    """Task lifecycle (README section 18).
+    """Task lifecycle.
 
     The happy path is linear. Failure is deliberately *not* one state: each member
     of the failure block drives a different orchestrator response.
@@ -58,7 +58,7 @@ class TaskState(StrEnum):
 
 
 #: States from which no further scheduling happens without human or administrative action.
-#: COMPLETED is terminal but *reversible* via REOPENED (README section 18).
+#: COMPLETED is terminal but *reversible* via REOPENED.
 TERMINAL_TASK_STATES: frozenset[TaskState] = frozenset(
     {
         TaskState.COMPLETED,
@@ -70,7 +70,7 @@ TERMINAL_TASK_STATES: frozenset[TaskState] = frozenset(
     }
 )
 
-#: Non-terminal states that startup reconciliation must inspect (README section 18.2).
+#: Non-terminal states that startup reconciliation must inspect.
 #: A task recorded in one of these may have no live process behind it.
 LIVE_TASK_STATES: frozenset[TaskState] = frozenset(
     {TaskState.ASSIGNED, TaskState.RUNNING, TaskState.VERIFYING}
@@ -197,8 +197,8 @@ NOT_SYSTEMIC_EXITS: frozenset[ExitClass] = DELIBERATE_EXITS | {ExitClass.QUOTA_L
 
 
 class EdgeKind(StrEnum):
-    """Task-to-task relationships. Dependencies and file conflicts are one graph
-    (README section 9.2), so CONFLICTS_WITH lives here rather than in its own table."""
+    """Task-to-task relationships. Dependencies and file conflicts are one graph,
+    so CONFLICTS_WITH lives here rather than in its own table."""
 
     DEPENDS_ON = "DEPENDS_ON"
     SPAWNED_BY = "SPAWNED_BY"
@@ -209,7 +209,7 @@ class EdgeKind(StrEnum):
 
 class ScopeMode(StrEnum):
     """How a file entry constrains an agent, enforced at the tool boundary
-    (README section 10.1)."""
+   ."""
 
     READ = "READ"
     WRITE = "WRITE"
@@ -228,7 +228,7 @@ class Intent(StrEnum):
 
 
 class EventKind(StrEnum):
-    """Run event log (README section 19.1).
+    """Run event log.
 
     Checkpoints are folds over these, so anything a resuming agent needs to know
     must be captured here *as it happens* - never reconstructed from a dying agent.
@@ -266,7 +266,7 @@ NO_CHECKS_REASON = "no verification commands are configured for this project"
 
 
 class VerificationKind(StrEnum):
-    """Which gate produced a verification record (README sections 11.4, 11.6)."""
+    """Which gate produced a verification record."""
 
     BASELINE = "BASELINE"
     TASK = "TASK"
@@ -292,7 +292,7 @@ class CommandSource(StrEnum):
 
 
 class RiskTier(StrEnum):
-    """Merge routing (README section 11.5)."""
+    """Merge routing."""
 
     LOW = "LOW"
     MEDIUM = "MEDIUM"
@@ -301,7 +301,7 @@ class RiskTier(StrEnum):
 
 class MemoryKind(StrEnum):
     """Durable memory stores only what cannot be re-derived from the repo
-    (README section 12.1)."""
+   ."""
 
     DECISION = "DECISION"
     CONSTRAINT = "CONSTRAINT"
@@ -311,7 +311,7 @@ class MemoryKind(StrEnum):
 
 
 class WorkspaceState(StrEnum):
-    """Worktree lifecycle (README section 11.3)."""
+    """Worktree lifecycle."""
 
     PROVISIONING = "PROVISIONING"
     READY = "READY"

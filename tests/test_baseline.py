@@ -1,7 +1,6 @@
 """The baseline seam.
 
-Automatic capture lands with the verification runner at build step 12. These tests
-pin the contract that runner will fill: where a baseline is stored, and how a later
+These tests pin the baseline contract: where a baseline is stored, and how a later
 result is judged against it.
 """
 

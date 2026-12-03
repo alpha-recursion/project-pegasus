@@ -11,8 +11,8 @@ Terminating the shell leaves everything below it running, and because those
 grandchildren still hold the inherited stdout pipe, the parent's `communicate()`
 keeps blocking until they finish anyway. A one-second timeout on a thirty-second
 command therefore took thirty seconds and reported a timeout - the deadline was
-recorded, not enforced. "Budgets are enforcement, not tracking" (README section
-18.1) was quietly false.
+recorded, not enforced. "Budgets are enforcement, not tracking" was
+quietly false.
 
 The fix is per-platform, so it lives here once rather than three times:
 

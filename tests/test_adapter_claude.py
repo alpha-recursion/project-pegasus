@@ -1,6 +1,6 @@
 """The Claude Code adapter: discovery, stream parsing, and exit classification.
 
-Classification is the brittle surface the design calls out (Risk 10), so most of
+Classification is the brittle surface the design calls out, so most of
 these tests are about telling one ending from another rather than about launching
 anything.
 """

@@ -1,6 +1,6 @@
 """Checkpoints: a fold over the event log, never a summary from a dying agent.
 
-The trap this avoids is named in README section 19.1. Asking an agent to describe
+The trap this avoids: asking an agent to describe
 what it did arrives exactly when it is least able to answer - out of quota,
 killed, mid-edit - and agents are unreliable narrators of their own work anyway.
 So a checkpoint is computed from two sources that are already true:
@@ -13,8 +13,8 @@ killed without warning still leaves a resumable task behind.
 
 The fold collects; it does not interpret. `done` is what was observed to happen
 and `undone` is what was observed to be in the way. A richer "what remains of the
-objective" needs a planner that knows the objective's structure, which is build
-step 19 - inventing it here would mean writing down a guess and calling it state.
+objective" needs a planner that knows the objective's structure, which is the
+planner's job - inventing it here would mean writing down a guess and calling it state.
 
 Two things a checkpoint must never become:
 

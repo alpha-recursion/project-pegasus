@@ -3,8 +3,8 @@
 Two claims are under test. The structural one: the planner is a task, with a
 worktree, a budget, a run and a read-only view of the repository. And the
 defensive one: every way a plan can be wrong is refused with a reason rather than
-half-applied, because a bad decomposition wastes every agent downstream of it
-(Risk 1).
+half-applied, because a bad decomposition wastes every agent downstream of it.
+
 """
 
 from __future__ import annotations

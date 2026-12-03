@@ -1,4 +1,4 @@
-"""Human-readable handoff packages (README section 19).
+"""Human-readable handoff packages.
 
 Checkpoints are the durable, machine-readable fold used to resume an agent.  A
 handoff is intentionally a different artifact: a compact explanation for a

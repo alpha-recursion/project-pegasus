@@ -1,4 +1,4 @@
--- PEGASUS orchestration state (README section 17).
+-- PEGASUS orchestration state.
 --
 -- Git is the source of truth for code; this database is the source of truth for
 -- work. Nothing here duplicates what Git can answer - commits and diffs are
@@ -67,7 +67,7 @@ CREATE TABLE agent (
     adapter             TEXT NOT NULL,             -- adapter class key
     provider_id         INTEGER NOT NULL REFERENCES provider(id) ON DELETE CASCADE,
     version             TEXT,
-    -- Capability discovery, not hardcoded flags (Risk 10). Records which exit
+    -- Capability discovery, not hardcoded flags. Records which exit
     -- conditions this CLI version can actually be made to distinguish, and how
     -- file scope is enforced at its tool boundary.
     capabilities        TEXT NOT NULL DEFAULT '{}',
@@ -328,11 +328,11 @@ CREATE TABLE review (
 );
 
 -- ---------------------------------------------------------------------------
--- Memory: separate store from task state (Decision 3)
+-- Memory: separate store from task state
 -- ---------------------------------------------------------------------------
 
--- Stores only what cannot be re-derived from the repository (Decision 16). Carries
--- provenance and confidence, and loses to current code when they disagree (Risk 7).
+-- Stores only what cannot be re-derived from the repository. Carries
+-- provenance and confidence, and loses to current code when they disagree.
 CREATE TABLE memory (
     id                  INTEGER PRIMARY KEY,
     project_id          INTEGER NOT NULL REFERENCES project(id) ON DELETE CASCADE,

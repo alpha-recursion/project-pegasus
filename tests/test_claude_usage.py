@@ -141,7 +141,7 @@ def test_the_cli_output_is_parsed_from_its_real_shape():
 
 
 def test_unrecognised_cli_output_yields_no_percentage():
-    """A reworded release must produce a gap, not a wrong number (Risk 10)."""
+    """A reworded release must produce a gap, not a wrong number."""
     assert claudeusage._SESSION_RE.search("Usage: lots") is None
     assert claudeusage._WEEK_RE.search("you have used some of your plan") is None
 

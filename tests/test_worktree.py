@@ -535,7 +535,7 @@ def test_reconcile_is_quiet_when_consistent(manager, store, project):
 
 
 def test_usage_reports_measured_cost_without_deriving_a_limit(manager, store, project):
-    """Data for the scheduler (build step 19); no concurrency decision here."""
+    """Data for the scheduler; no concurrency decision here."""
     manager.acquire(make_task(store, project, "a"), install=False)
     manager.acquire(make_task(store, project, "b"), install=False)
 

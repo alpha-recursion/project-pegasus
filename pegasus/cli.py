@@ -1,7 +1,6 @@
 """PEGASUS command line.
 
-The command surface is the one the design fixes (README section 24). Commands that
-belong to build steps not yet reached exit with the step they are waiting on rather
+Commands whose subsystem is not built exit with an error rather
 than pretending to work - a stub that silently succeeds is worse than an error.
 """
 
@@ -151,7 +150,7 @@ def _resolve_project(store: Store, name: str | None):
 
 def _not_yet(step: int, what: str) -> None:
     """Honest placeholder for a command whose subsystem is not built yet."""
-    err.print(f"[yellow]not implemented yet:[/yellow] {what} lands at build step {step}.")
+    err.print(f"[yellow]not implemented yet:[/yellow] {what}.")
     raise typer.Exit(2)
 
 
@@ -238,7 +237,7 @@ def init(
             "generated scoped test env, never your real .env"
         )
     console.print(f"\n[dim]state: {config.db_path()}[/dim]")
-    console.print("[dim]next: capture a baseline before any agent runs (build step 12)[/dim]")
+    console.print("[dim]next: capture a baseline before any agent runs: pegasus repo baseline --capture[/dim]")
     store.close()
 
 
@@ -350,7 +349,7 @@ def repo_diff(
 def repo_worktrees(project: ProjectOpt = None) -> None:
     """List worktrees registered against the repository.
 
-    Worktree *creation* belongs to the worktree manager (build step 4); this only
+    Worktree *creation* belongs to the worktree manager; this only
     reports what Git already knows, including stale registrations.
     """
     store = _store()
@@ -412,7 +411,7 @@ def repo_baseline(
         console.print("[yellow]no baseline recorded[/yellow]")
         console.print(
             f"  [dim]verification will have nothing to compare against; "
-            f"automatic capture lands at build step 12[/dim]"
+            f"record one with: pegasus repo baseline --capture[/dim]"
         )
         console.print(f"  [dim]current head: {head or '(no commits)'}[/dim]")
         store.close()
@@ -498,8 +497,8 @@ def task_create(
         store.set_task_state(task.id, TaskState.PLANNED)
         store.set_task_state(task.id, TaskState.BLOCKED)
 
-    # Inserting a node re-runs conflict analysis against everything in flight
-    # (README section 9.1). Reported, never resolved automatically: which of two
+    # Inserting a node re-runs conflict analysis against everything in flight.
+    # Reported, never resolved automatically: which of two
     # overlapping tasks goes first is a judgement about risk and size.
     sync = graph.refresh_conflicts()
 
@@ -632,7 +631,7 @@ def task_propose(
     scope: Annotated[list[str] | None, typer.Option("--scope", help="Writable path glob. Repeatable.")] = None,
     project: ProjectOpt = None,
 ) -> None:
-    """Propose work discovered while running another task (README section 9.1).
+    """Propose work discovered while running another task.
 
     Real work finds more work, and the alternative to this is an agent quietly
     widening its own scope - which makes the discovery invisible and the
@@ -2639,7 +2638,7 @@ def agent_list() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Commands whose subsystems are later build steps
+# Running, checkpointing, handing off and verifying tasks
 # ---------------------------------------------------------------------------
 
 

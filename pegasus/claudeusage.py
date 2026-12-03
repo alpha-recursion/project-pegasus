@@ -243,7 +243,7 @@ REPORT_TIMEOUT_SECONDS = 25.0
 #: "Current session: 83% used · resets Sep 16, 10:10pm (Asia/Kolkata)"
 #: Deliberately loose about the separator and the tail: the percentage and which
 #: window it belongs to are what matter, and a CLI release is free to reword the
-#: rest. Anything unrecognised yields None rather than a guess (Risk 10).
+#: rest. Anything unrecognised yields None rather than a guess.
 _SESSION_RE = re.compile(r"current\s+session\s*:?\s*(\d+(?:\.\d+)?)\s*%", re.I)
 _WEEK_RE = re.compile(r"current\s+week[^:\n]*:?\s*(\d+(?:\.\d+)?)\s*%", re.I)
 _RESETS_RE = re.compile(r"resets?\s+([^\n·]+?)\s*$", re.I)

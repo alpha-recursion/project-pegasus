@@ -149,7 +149,7 @@ def test_checkpoint_refuses_a_task_that_has_never_run(initialized: Path):
 
 
 def test_checkpoint_recovers_a_task_whose_agent_vanished(initialized: Path):
-    """A run left open with no process behind it is the case step 10 exists for.
+    """A run left open with no process behind it is the case checkpoints exist for.
     The command notices, says so, and leaves the task resumable."""
     from datetime import datetime, timedelta
 
@@ -244,7 +244,7 @@ def test_repo_baseline_is_honest_about_being_absent(initialized: Path):
     result = runner.invoke(app, ["repo", "baseline"])
     assert result.exit_code == 1
     assert "no baseline recorded" in result.output
-    assert "build step 12" in result.output
+    assert "pegasus repo baseline --capture" in result.output
 
 
 def test_repo_baseline_reports_a_recorded_one_and_flags_staleness(initialized: Path):

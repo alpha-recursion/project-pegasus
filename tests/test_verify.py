@@ -1,7 +1,7 @@
 """The verification engine: what decides a task is done.
 
 The rule under test throughout is that verification is judged against a captured
-baseline, never against absolute green (README section 11.6). A target repository
+baseline, never against absolute green. A target repository
 that is already red must not fail every task forever, and a task must not be
 credited with a pass it never earned.
 """

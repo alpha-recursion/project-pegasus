@@ -1,4 +1,4 @@
-"""The second gate: merge, then verify again (README sections 11.4 and 11.5).
+"""The second gate: merge, then verify again.
 
 Verification inside an isolated worktree proves a change worked **against a base
 that may no longer exist**. Several parallel tasks can each be individually green

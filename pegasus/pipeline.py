@@ -1,6 +1,6 @@
 """One task, end to end: the lifecycle the rest of the system exists to serve.
 
-Everything here is composition. The pieces were built in steps 1-8 and are not
+Everything here is composition. The pieces are not
 re-implemented: `WorktreeManager` provisions, `AgentRunner` drives the agent under
 scope and budget, `RunRecorder` captures, `checkpoint.fold` folds, and
 `VerificationRunner` judges. This module is the order they happen in, and the
@@ -16,7 +16,7 @@ decisions that connect them:
 
 Two rules shape all of it.
 
-**An agent's claim is evidence, not a verdict** (README section 11.4). Nothing
+**An agent's claim is evidence, not a verdict**. Nothing
 here marks a task COMPLETED because a run exited zero. Completion requires the run
 to have succeeded, the change to be recorded in Git, the checks to have run, the
 comparison against the baseline to show nothing newly broken, no out-of-scope write

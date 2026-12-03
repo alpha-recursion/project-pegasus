@@ -6,7 +6,7 @@ useful work, what environment that work runs with, and when the directory may be
 reclaimed.
 
 Three things here are easy to underestimate and are the reason this is its own
-build step (README sections 11.1 to 11.3):
+module:
 
   Provisioning is the real concurrency cap. A worktree shares `.git` and the
   tracked files, and nothing else - no node_modules, no virtualenv, no build

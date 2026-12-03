@@ -5,8 +5,8 @@ repository state - nothing is cached in SQLite that Git can answer directly.
 
 Scope boundary: this module is the *plumbing*. It knows how to run git and parse
 its output. It does not decide where worktrees live, what they need installed, how
-long they are kept, or which task owns one - that is the worktree manager, and it
-is the next build step. Keeping the split means the manager can be tested against
+long they are kept, or which task owns one - that is the worktree manager
+(`worktree.py`). Keeping the split means the manager can be tested against
 a fake repo without reimplementing porcelain parsing.
 
 Parsing notes: every command that can emit a path uses `-z` and NUL-separated
@@ -693,7 +693,7 @@ class MergeResult:
     """What `merge` did, without raising for the one failure that is expected.
 
     A textual conflict is not an error in the orchestrator's sense - it is
-    information the integration gate acts on (README section 11.4) - so it comes
+    information the integration gate acts on - so it comes
     back as data. Anything genuinely broken still raises.
     """
 

@@ -1,4 +1,4 @@
-"""Legal task state transitions (README section 18).
+"""Legal task state transitions.
 
 The lifecycle is enforced rather than documented: an illegal transition is a bug in
 the orchestrator, and silently allowing it produces states that reconciliation and

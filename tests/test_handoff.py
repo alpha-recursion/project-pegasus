@@ -1,4 +1,4 @@
-"""The human package around a durable checkpoint (README section 19)."""
+"""The human package around a durable checkpoint."""
 
 from __future__ import annotations
 

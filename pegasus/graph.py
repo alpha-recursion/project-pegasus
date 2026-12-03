@@ -1,4 +1,4 @@
-"""One graph for dependencies and file conflicts (README section 9).
+"""One graph for dependencies and file conflicts.
 
 A dependency says *this task runs after that one*. A file conflict says *these two
 cannot run at the same time*. Section 9.2 is explicit that these are not two
@@ -8,7 +8,7 @@ one to reason about. Cycle detection catches circular dependencies **and** mutua
 blocking pairs, for free, because they are the same shape.
 
 So this module adds no store of its own. It reads and writes `task_edge`, the
-table build step 2 already put in place, and contributes three things:
+existing edge table, and contributes three things:
 
     overlap detection   which declared write scopes collide, before anything runs
     cycle rejection     an edge that would make the graph unschedulable is refused
@@ -477,7 +477,7 @@ class TaskGraph:
 
         Ordering only - it says nothing about what may run, which is the
         scheduler's calculation over provider capacity, machine resources and
-        conflicts, and belongs to build step 19.
+        conflicts, and belongs to the scheduler.
         """
         adjacency = self._adjacency()
         cycle = self.find_cycle()

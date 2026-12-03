@@ -55,7 +55,7 @@ def test_illegal_transition_raises_and_explains():
 
 
 def test_completion_is_reversible():
-    """A later task can reveal an earlier one was wrong (README section 18)."""
+    """A later task can reveal an earlier one was wrong."""
     assert can_transition(T.COMPLETED, T.REOPENED)
     assert is_terminal(T.COMPLETED)
 

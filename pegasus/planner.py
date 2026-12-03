@@ -1,4 +1,4 @@
-"""Decomposition: the planner runs as a task (README sections 8, 8.1).
+"""Decomposition: the planner runs as a task.
 
 Section 8.1 makes one structural claim and everything here follows from it: **the
 planner is not privileged machinery, it is a task**. It gets a worktree, a budget,
@@ -6,7 +6,7 @@ a run, an event log and a checkpoint like any other work, which means planning i
 inspectable, interruptible, resumable, and chargeable to a provider account. A
 planner living outside the lifecycle would be the one piece of the system nobody
 could see into - and it is the piece whose mistakes are most expensive, because a
-bad decomposition wastes every agent downstream of it (Risk 1).
+bad decomposition wastes every agent downstream of it.
 
 The contract with the agent is a file, not a stream:
 

@@ -8,7 +8,7 @@ test below states one of them rather than describing the implementation:
   * every entry carries provenance;
   * reverting, reopening or superseding a task revokes what it produced;
   * contradictions surface rather than silently coexisting;
-  * confidence is recorded, and current code outranks memory (Risk 7).
+  * confidence is recorded, and current code outranks memory.
 """
 
 from __future__ import annotations
@@ -291,7 +291,7 @@ def test_retrieval_is_bounded(store, project):
 
 
 def test_the_prompt_carries_memory_and_says_code_outranks_it(store, project, pegasus_home):
-    """Risk 7 made explicit. An agent handed a note and a file that disagree has to
+    """Code outranks memory, made explicit. An agent handed a note and a file that disagree has to
     know which wins."""
     from pegasus.worktree import WorktreeManager
 

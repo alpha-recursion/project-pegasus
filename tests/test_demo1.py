@@ -3,7 +3,7 @@
 This is intentionally an integration-style test rather than a new scheduler. It
 uses real Git worktrees and the production lifecycle, with offline fake CLIs only
 at the vendor boundary. The graph is hand-written because planning belongs to
-step 19; its purpose is to prove that one stopped agent does not lose its task
+the planner; its purpose is to prove that one stopped agent does not lose its task
 while an independent task completes and a dependent task waits correctly.
 """
 

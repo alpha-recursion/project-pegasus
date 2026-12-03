@@ -1,6 +1,6 @@
 """What an agent is told when a run starts.
 
-This is the task-scoped context packet (README section 7): the objective, the
+This is the task-scoped context packet: the objective, the
 declared file scope, the Git state, the durable project memory that bears on this
 work, and - when the task has been worked on before - the checkpoint a previous
 agent left behind.
@@ -13,7 +13,7 @@ Each section exists only because its source does; adding one before that would m
 inventing content, which is worse than omitting it.
 
 The memory section carries a rule with it, in as many words: **current code
-outranks memory** (Risk 7). An agent handed a remembered constraint and a file that
+outranks memory**. An agent handed a remembered constraint and a file that
 disagree has to know which wins, and leaving that implicit is how a stale entry
 becomes a bug.
 """
@@ -171,7 +171,7 @@ def _bounded(items: list[str]) -> list[str]:
 def _resume_section(checkpoint: Checkpoint) -> list[str]:
     """The handoff, stated as a hint rather than as fact.
 
-    A resuming agent verifies before it trusts (README section 19.2): the narrative
+    A resuming agent verifies before it trusts: the narrative
     orients it, but the branch and the tests are the evidence.
 
     What is *not* here is the point of the design. There is no conversation, no
@@ -502,7 +502,7 @@ def build_conversation_prompt(
         lines += [
             "## What this project has learned",
             "",
-            # Risk 7, stated rather than implied. An agent handed a remembered
+            # Code outranks memory, stated rather than implied. An agent handed a remembered
             # constraint and a file that disagree has to know which wins, and
             # leaving it implicit is how a stale entry becomes a bug.
             "These are durable notes from work that was verified and merged. "

@@ -1,10 +1,10 @@
-"""Long-term project memory (README section 12).
+"""Long-term project memory.
 
-The memory layer is a separate store from task state on purpose (Decision 3), and
-the hardest question about it is not how to store things - the tables have existed
-since build step 2 - but **what deserves to be stored at all**.
+The memory layer is a separate store from task state on purpose, and
+the hardest question about it is not how to store things - the tables are
+simple - but **what deserves to be stored at all**.
 
-Risk 7 settles that: current code always outranks stale memory. Taken seriously,
+One rule settles that: current code always outranks stale memory. Taken seriously,
 that rule decides the contents. Anything re-derivable from the repository - which
 files implement a feature, what a signature is, where a component lives - must be
 *recomputed*, because a stale answer is worse than no answer. What deserves durable
@@ -375,7 +375,7 @@ def as_lines(entries: list[Memory]) -> list[str]:
     """Memory rendered for a prompt, provenance included.
 
     The provenance is not decoration: an agent told *why* something was decided and
-    *where to check* can verify it, and Risk 7 requires that it can - current code
+    *where to check* can verify it, and the rule that code outranks memory requires that it can - current code
     outranks any of this.
     """
     lines: list[str] = []

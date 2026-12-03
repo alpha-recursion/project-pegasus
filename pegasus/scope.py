@@ -4,7 +4,7 @@ A task's file scope is a *prediction*: the planner guesses which files the work
 will touch before anything has read the code in depth, and the scheduler then makes
 safety decisions on top of that guess. So the design has to answer what happens
 when an agent reaches for a file outside the prediction. There are three options
-and they are not equivalent (README section 10.1):
+and they are not equivalent:
 
     detect at merge        too late - the parallel run is already wasted
     poll the worktree      racy - discovered only after the write landed
@@ -20,7 +20,7 @@ planner mis-split the work. Denials are therefore recorded and attributed to
 whichever task actually owns the path, rather than being silently blocked.
 
 Nothing here knows what an agent's hook protocol looks like. Flags and hook names
-differ per agent and per version (Risk 10), so adapters translate their vendor's
+differ per agent and per version, so adapters translate their vendor's
 format into `check`/`enforce` calls or into the `pegasus scope hook` entrypoint.
 """
 

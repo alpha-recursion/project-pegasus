@@ -1,11 +1,11 @@
 """One task, create to complete - and one task that does not make it.
 
-This is what build step 9 is for. Every piece here was built in steps 1-8; what is
+Every piece here is tested on its own elsewhere; what is
 under test is that they connect, that the task's own lifecycle is driven rather
 than forced, and that the two rules the design will not bend on hold:
 
   * a task is COMPLETED because the project's checks say so, never because an
-    agent exited zero (README section 11.4);
+    agent exited zero;
   * an agent stopping does not end the task - it is captured, checkpointed and
     left resumable in the state that says *why* it stopped (section 19).
 """
@@ -162,7 +162,7 @@ def test_the_runner_never_forces_a_transition_the_lifecycle_rejects(
 def test_a_task_goes_from_created_to_completed(
     store, checked_project, pipeline, agent, baselined
 ):
-    """The step 9 case: create, assign, isolate, run, capture, verify, checkpoint,
+    """The whole lifecycle: create, assign, isolate, run, capture, verify, checkpoint,
     review, complete."""
     task = make_task(store, checked_project)
 
@@ -631,7 +631,7 @@ def test_provisioning_artifacts_are_not_mistaken_for_the_agents_work(
 def test_an_agent_killed_mid_run_still_leaves_a_checkpoint(
     store, checked_project, pipeline, agent, baselined
 ):
-    """The step 10 case, end to end: the agent is stopped by force and is gone by
+    """Checkpointing, end to end: the agent is stopped by force and is gone by
     the time anything is written down. Everything the checkpoint reads - the event
     log and the repository - is already durable, so nothing depends on asking it."""
     task = make_task(store, checked_project)

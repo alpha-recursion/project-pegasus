@@ -1,7 +1,7 @@
 """Agent adapters.
 
-One class per coding agent, so CLI flag churn is contained in a single file
-(README Risk 10). Registering a new agent means adding a class here - nothing in
+One class per coding agent, so CLI flag churn is contained in a single file.
+Registering a new agent means adding a class here - nothing in
 the orchestrator learns a vendor's name.
 """
 

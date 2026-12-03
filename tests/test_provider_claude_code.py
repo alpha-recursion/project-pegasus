@@ -232,7 +232,7 @@ def test_a_summarized_thinking_stream_is_forwarded_as_thinking():
 
 
 def test_the_catalog_declares_the_levels_the_cli_takes():
-    """Probed from `--help`, not assumed (Risk 10). The UI reads this to decide
+    """Probed from `--help`, not assumed. The UI reads this to decide
     which levels to offer, so a model that does not declare them offers none -
     which is what hid the picker on the only provider that works without an API
     key."""

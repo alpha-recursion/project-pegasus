@@ -3,7 +3,7 @@
 The property under test is the one the design rests on: a checkpoint is computed
 from things that are already durable - the event log and the repository - so it
 can be written for a run whose agent is already gone. Nothing here asks an agent
-anything (README section 19.1).
+anything.
 """
 
 from __future__ import annotations
@@ -194,7 +194,7 @@ def test_a_run_that_never_beat_at_all_counts_as_gone(store, task_with_run):
 def test_capture_closes_an_abandoned_run_and_leaves_the_task_resumable(
     store, task_with_run
 ):
-    """The motivating case for step 10: the process died and nothing told the
+    """The motivating case for checkpoints: the process died and nothing told the
     database. Folding without closing would attach a checkpoint to a run that still
     claims to be running, and the task could never be picked up again."""
     task, run, _ = task_with_run

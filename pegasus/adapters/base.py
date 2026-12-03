@@ -3,7 +3,7 @@
 An adapter's hardest job is not invoking a CLI - it is **classifying how a run
 ended**. Quota exhaustion, auth failure, crash and clean completion all arrive as
 exit codes and stderr text that vary by vendor and by version, and each drives a
-different orchestrator response (README Risk 10). That classifier is the most
+different orchestrator response. That classifier is the most
 brittle surface in the system, so it is the part an adapter must implement itself;
 everything mechanical is here, shared.
 
@@ -256,7 +256,7 @@ class AgentAdapter(ABC):
         """Vendor-side conversation id to continue, if the CLI supports one.
 
         Deliberately optional and never required: continuity comes from the
-        checkpoint, not from a vendor's conversation history (Decision 4).
+        checkpoint, not from a vendor's conversation history.
         """
         return None
 
@@ -325,7 +325,7 @@ class AgentRunner:
     def scope_hook_command(self) -> list[str]:
         """How the agent should call back to ask permission.
 
-        `pegasus scope hook` is the boundary built at step 5; the adapter only has
+        `pegasus scope hook` is the scope boundary; the adapter only has
         to tell its CLI to call it.
 
         The only argument is the dialect, because the boundary command cannot

@@ -15,7 +15,7 @@ from pegasus.enums import CheckKind, CommandSource
 #:
 #: The marker file makes a single task red on its own. The *pair* makes two tasks
 #: that are each green in isolation red once merged, which is the only way to
-#: exercise the integration gate honestly: the case README section 11.4 exists for
+#: exercise the integration gate honestly: the case the gate exists for
 #: cannot be built out of changes that fail their own worktree's checks.
 CHECK_SCRIPT = '''import pathlib, sys
 if pathlib.Path("src/BROKEN.txt").exists():

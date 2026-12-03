@@ -1038,7 +1038,7 @@ class Store:
     def delete_edge(self, from_task_id: int, to_task_id: int, kind: EdgeKind) -> bool:
         """Remove one edge. Returns whether there was one to remove.
 
-        The graph is mutable in both directions (README section 9.1): a conflict
+        The graph is mutable in both directions: a conflict
         that a human resolves, or a scope change that dissolves an overlap, has to
         be able to take its edge away again.
         """
@@ -1332,7 +1332,7 @@ class Store:
 
     def heartbeat(self, run_id: int) -> None:
         """Liveness for startup reconciliation. Without a heartbeat plus a pid,
-        recovery is guesswork (README section 18.2)."""
+        recovery is guesswork."""
         self.conn.execute("UPDATE run SET heartbeat_at = ? WHERE id = ?", (utcnow(), run_id))
 
     def record_usage(
@@ -1849,7 +1849,7 @@ class Store:
     ) -> Baseline:
         """Record what the checks did at one commit, before any agent touched it.
 
-        The integration point for automatic capture (build step 12): the
+        The integration point for automatic capture: the
         verification runner will call this at `init` and again at each task's
         branch point. Re-recording the same commit replaces the row, because a
         baseline is a fact about a commit and the newer measurement is the better
@@ -2003,7 +2003,7 @@ class Store:
 
     # ---- memory -----------------------------------------------------------
     #
-    # A separate store from task state by design (Decision 3). These are plain
+    # A separate store from task state by design. These are plain
     # rows plus an FTS index; the graph and search backends the spec allows for
     # later can replace the queries without changing what is stored.
 

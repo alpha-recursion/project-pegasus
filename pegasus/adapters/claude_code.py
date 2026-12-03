@@ -3,7 +3,7 @@
 Everything vendor-specific about Claude Code lives in this file: its flag names,
 its stream shape, and the patterns that tell quota exhaustion apart from an auth
 failure. When the CLI changes, this is the only file that should need editing -
-that containment is the whole reason adapters exist (README Risk 10).
+that containment is the whole reason adapters exist.
 
 Two notes on the classifier, which is the brittle part:
 

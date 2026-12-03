@@ -1,6 +1,6 @@
-"""Safe parallelism, computed rather than guessed (README sections 9.2, 10).
+"""Safe parallelism, computed rather than guessed.
 
-This is the last build step on purpose. Every input it needs was recorded by an
+This comes last on purpose. Every input it needs was recorded by an
 earlier one - the graph's dependencies and conflicts, each provider's concurrency
 cap, measured provisioning cost, the global breaker - and computing any part of the
 answer earlier would have meant deciding it in pieces, in the places that recorded

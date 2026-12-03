@@ -35,7 +35,7 @@ writes happen inside a program - a test that writes a fixture, a script whose pa
 is computed at runtime, a build tool with a configured output directory - is not
 visible here and never will be. Static analysis of shell text buys the honest
 cases and the careless ones; it does not buy containment. Containment needs the
-filesystem, and that is a different build step. This limitation is stated here so
+filesystem, and that is separate work. This limitation is stated here so
 nobody has to infer it from code.
 """
 

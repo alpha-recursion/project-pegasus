@@ -2,7 +2,7 @@
 
 Speaks the same stream-json shape the Claude Code adapter parses, and can be told
 to fail in each of the ways the classifier has to tell apart. Real-CLI integration
-tests still matter (Risk 10) - this exists so the *loop* is testable
+tests still matter - this exists so the *loop* is testable
 deterministically, offline, and in under a second.
 
 Usage:  python fake_agent.py --script <name> [ignored flags...] <prompt>

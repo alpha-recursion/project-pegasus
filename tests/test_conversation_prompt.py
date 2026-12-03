@@ -134,7 +134,7 @@ def test_a_revoked_memory_never_reaches_a_conversation(store, project, thread):
 
 
 def test_the_packet_states_that_code_outranks_memory(store, project, thread):
-    """Risk 7, in as many words. An agent handed a remembered constraint and a
+    """Code outranks memory, in as many words. An agent handed a remembered constraint and a
     file that disagree has to know which wins; leaving it implicit is how a
     stale entry becomes a bug."""
     store.add_memory(project.id, MemoryKind.CONSTRAINT, "something remembered")

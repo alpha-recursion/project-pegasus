@@ -1,4 +1,4 @@
-"""The dashboard's backend: REST plus a live event stream (README sections 15, 20).
+"""The dashboard's backend: REST plus a live event stream.
 
 The dashboard exists to answer five questions (section 20), and the endpoints here
 are shaped by those questions rather than by the tables underneath:

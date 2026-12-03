@@ -117,7 +117,7 @@ class Agent(BaseModel):
 
 class Task(BaseModel):
     """The durable unit of work. Owns lifecycle, scope, objective and budget, and
-    survives every agent that touches it (README section 17.1)."""
+    survives every agent that touches it."""
 
     id: int
     project_id: int
@@ -260,7 +260,7 @@ class Event(BaseModel):
 
 class Checkpoint(BaseModel):
     """A fold over run events [from_seq, to_seq]. Excludes conversation history and
-    the repository itself (README section 19)."""
+    the repository itself."""
 
     id: int
     task_id: int
@@ -313,7 +313,7 @@ class ScopeDenial(BaseModel):
     """A denied tool call, flattened out of the run event log.
 
     Reported rather than merely blocked: repeated denials against one task's files
-    are the signal that the decomposition was wrong (README section 10.1).
+    are the signal that the decomposition was wrong.
     """
 
     task_id: int
@@ -348,8 +348,7 @@ class Baseline(BaseModel):
     section 11.6): target repositories are routinely already red, and a task is
     blamed only for tests that were passing here and are failing now.
 
-    The runner that populates `failing` lands at build step 12. Until then rows can
-    be recorded from any source - the schema and the comparison below do not care
+    Rows can be recorded from any source - the schema and the comparison below do not care
     who ran the suite.
     """
 
@@ -385,7 +384,7 @@ class Baseline(BaseModel):
 
 
 class Verification(BaseModel):
-    """One judgement of a task's work against a baseline (README section 11.6).
+    """One judgement of a task's work against a baseline.
 
     `passed` is decided by `newly_failing` being empty, not by the suite being
     green: target repositories are routinely already red, and a task is blamed
@@ -419,7 +418,7 @@ class Verification(BaseModel):
 
 
 class Review(BaseModel):
-    """The merge gate for one task (README section 11.5).
+    """The merge gate for one task.
 
     Risk-tiered on purpose: making a human approve every trivial verified change
     is how a review gate stops being read at all, and then a genuinely risky
@@ -492,7 +491,7 @@ class MemoryEdge(BaseModel):
 
     Plain rows rather than a graph database: the relations that matter here are
     few and the queries are shallow, and a vector or graph backend can be added
-    later without changing what is stored (README section 15).
+    later without changing what is stored.
     """
 
     id: int

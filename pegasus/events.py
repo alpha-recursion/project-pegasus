@@ -13,7 +13,7 @@ section 19.1):
 
 The first two rows are free. The last two are the entire value of a handoff, and
 they exist only if something writes them down *as they happen*. That is this
-module. A checkpoint (build step 10) is then a fold over events that already
+module. A checkpoint is then a fold over events that already
 exist, which is what lets it survive an agent that dies without warning.
 
 `RunRecorder` is deliberately the only way runs record anything, so an adapter
@@ -46,7 +46,7 @@ class RunRecorder:
 
     def prompt_sent(self, summary: str, tokens: int | None = None) -> Event:
         """The instruction given, not the whole conversation. Conversation history
-        is explicitly not the project's memory (Decision 4)."""
+        is explicitly not the project's memory."""
         return self._append(EventKind.PROMPT_SENT, {"summary": summary, "tokens": tokens})
 
     def file_read(self, path: str) -> Event:
@@ -181,7 +181,7 @@ class RunRecorder:
 
     def heartbeat(self) -> None:
         """Liveness for startup reconciliation. Without a heartbeat and a pid,
-        whether a run is alive is unknowable (README section 18.2)."""
+        whether a run is alive is unknowable."""
         self.store.heartbeat(self.run_id)
 
     def usage(
@@ -205,7 +205,7 @@ class RunRecorder:
 class LogSummary:
     """What a run's log says, without interpreting it.
 
-    This is the raw material the checkpoint fold consumes at build step 10. It
+    This is the raw material the checkpoint fold consumes. It
     counts and collects; it does not decide what the run accomplished.
     """
 

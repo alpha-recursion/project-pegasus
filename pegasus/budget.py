@@ -256,7 +256,7 @@ class BudgetGuard:
 
         BUDGET_EXCEEDED, not FAILED: the work is not wrong, it ran out of room. The
         task stays resumable and the next run continues from the checkpoint - which
-        the checkpoint fold writes at build step 10, from the log this run already
+        the checkpoint fold writes from the log this run already
         produced.
         """
         if verdict.ok:

@@ -1,6 +1,6 @@
 """Verification: what decides a task is done, instead of the agent's claim.
 
-The agent's own report is evidence, not a verdict (README section 11.4). This
+The agent's own report is evidence, not a verdict. This
 module runs the project's recorded checks and compares the result to a captured
 baseline, because the alternative - requiring absolute green - is unusable on real
 repositories, which are routinely already red for reasons that have nothing to do
@@ -25,8 +25,8 @@ repeating it**. A check that fails and then passes on a re-run within the task's
 retry budget is recorded as flaky rather than as a regression, and does not blame
 the task. This is deliberately the cheap version - the same worktree, the same
 commit, the same command - because the expensive version (re-running against the
-base commit to separate a flake from a pre-existing break) needs the baseline
-re-execution machinery of build step 12. What is here stops a known-unstable test
+base commit to separate a flake from a pre-existing break) needs baseline
+re-execution machinery that is not built. What is here stops a known-unstable test
 from failing Demo 1; it does not pretend to diagnose why the test is unstable.
 
 Both gates run through the same machinery. `verify_task` judges a change in its
