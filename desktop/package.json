@@ -1,0 +1,72 @@
+{
+  "name": "pegasus-desktop",
+  "productName": "Pegasus",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Pegasus",
+  "license": "AGPL-3.0-only",
+  "description": "The PEGASUS desktop shell: a native window around the web dashboard, with the Python engine as a supervised background process.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "tsc -p . && electron .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p . && node --test \"test/*.test.mjs\"",
+    "bundle-engine": "node scripts/bundle-engine.mjs",
+    "dist": "tsc -p . && node scripts/bundle-engine.mjs && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "electron": "45.3.1",
+    "electron-builder": "26.18.0",
+    "typescript": "5.7"
+  },
+  "build": {
+    "appId": "dev.pegasus.desktop",
+    "productName": "Pegasus",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*.js",
+      "static/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/engine",
+        "to": "engine"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pegasus",
+      "deleteAppDataOnUninstall": false,
+      "include": "build-resources/installer.nsh"
+    },
+    "asarUnpack": [
+      "node_modules/node-pty/**"
+    ]
+  },
+  "dependencies": {
+    "node-pty": "1.1.0"
+  }
+}

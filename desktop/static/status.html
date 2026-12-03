@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Pegasus</title>
+<link rel="stylesheet" href="status.css">
+</head>
+<body>
+  <div class="titlebar" aria-hidden="true"></div>
+  <main>
+    <div class="mark" aria-hidden="true">P</div>
+    <h1>Pegasus</h1>
+    <p id="message" role="status">Starting the engine…</p>
+    <div id="spinner" class="spinner" aria-hidden="true"></div>
+    <div id="failed" hidden>
+      <button id="restart" type="button">Restart the engine</button>
+      <details>
+        <summary>Show the engine's last output</summary>
+        <pre id="log"></pre>
+      </details>
+    </div>
+  </main>
+  <script src="status.js"></script>
+</body>
+</html>

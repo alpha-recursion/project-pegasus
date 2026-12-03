@@ -1,0 +1,19 @@
+Pegasus
+Copyright (C) 2026 The Pegasus authors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, version 3
+(see LICENSE), with the additional term below.
+
+Additional term (AGPL-3.0 section 7(b): preservation of author attributions)
+
+  Any copy, modified version, or work based on this program, in source or compiled form, and
+  any app, website or service built with any part of it, must keep this NOTICE file and must
+  credit Pegasus in its documentation and in its user interface (for example on an About
+  or Credits screen) with the line:
+
+      Based on Pegasus
+
+  This term may not be removed from copies or modified versions.
+
+Third-party parts keep their own licences; see each dependency's own licence file.

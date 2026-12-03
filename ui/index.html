@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pegasus — supervision surface for AI coding agents" />
+    <title>Pegasus</title>
+    <link rel="icon" type="image/jpeg" href="/pegasus-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Three faces, each with one job: Plex Sans for prose and labels, Plex
+         Mono for literal machine values, Space Mono for the small uppercase
+         panel eyebrows. JetBrains Mono was dropped when the last rule
+         referencing it went. -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!--
+      A direct/deep-linked task URL (a bookmark, a shared link) loads this
+      file cold, before React has run at all. Without something here,
+      that's a blank page for however long the bundle takes to parse and
+      mount - indistinguishable from a broken link. `main.tsx` replaces
+      everything inside #root wholesale on mount, so this is never left
+      behind once the real app renders.
+    -->
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f2ee;color:#6b665e;font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+        Loading Pegasus…
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

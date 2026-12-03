@@ -1,0 +1,240 @@
+/*
+ * Design tokens. Every colour, size and radius in the app comes from here;
+ * components never carry a raw hex value. Dark mode redefines the same names.
+ */
+:root {
+  /* Typography */
+  --font-sans: "Inter Variable", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --fs-xs: 12px;     /* meta, timestamps */
+  --fs-sm: 12.5px;   /* chips, table meta */
+  --fs-md: 13.5px;   /* body, table cells */
+  --fs-nav: 13.5px;  /* nav items, controls */
+  --fs-lg: 15px;     /* card and section titles */
+  --fs-xl: 20px;     /* page titles */
+  --fs-2xl: 24px;    /* stat values */
+  --fs-read: 15px;   /* conversation prose */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 600; /* nothing in the UI is heavier than semibold */
+
+  /* Spacing, 4px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 48px;
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --topbar-h: 52px;
+  --sidebar-w: 256px;
+  --rail-w: 60px;
+  --content-max: 1280px;
+  --gutter: 40px;
+  --frame-inset: 8px; /* gap between the app frame and the content panel */
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 120ms;
+  --t-med: 180ms;
+
+  /* Colour: light. Neutrals are a cool zinc; the frame is a tint, content is white. */
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --surface-2: #fafafb;
+  --surface-sunken: #f1f1f4;
+  --hover: rgba(24, 24, 32, 0.045);
+  --border: #ebebef;
+  --border-strong: #dcdce3;
+  --text: #18181c;
+  --text-2: #3d3d46;
+  --text-muted: #5e5e69;
+  --text-faint: #6f6f7a; /* 4.9:1 on white, 4.6:1 on the frame */
+
+  /* Violet accent. Royal violet carries white text at 6.8:1; lavender marks state. */
+  --accent: #6e56cf;
+  --accent-fill: #5b43c9;
+  --accent-hover: #4d36b3;
+  --accent-soft: #f2effd;
+  --accent-soft-hover: #e9e4fc;
+  --accent-border: #d6cdf8;
+  --accent-text: #5039b8; /* 7:1 on accent-soft */
+  --on-accent: #ffffff;
+
+  --chip: #f1f1f4;
+  --chip-text: #2e2e36;
+
+  --warn-bg: #fdf5e1;
+  --warn-border: #efd594;
+  --warn-text: #6b4a00;
+
+  --success: #16a34a;
+  --success-soft: #eaf6ee;
+  --success-text: #13733a;
+  --danger: #dc2626;
+  --danger-soft: #fdeeee;
+  --danger-text: #b42318;
+  --info: #2563eb;
+  --info-soft: #ebf1fd;
+  --info-text: #1d4ed8;
+  --violet: #8b5cf6;
+  --violet-soft: #f3effe;
+  --violet-text: #6d28d9;
+  --neutral-soft: #f1f1f4;
+  --neutral-text: #4a4a54;
+
+  --code-bg: #fbfbfc;
+  --code-text: #1f1f27;
+  --code-kw: #5b43c9;
+  --code-str: #0e7c66;
+  --code-num: #b0247a;
+  --code-fn: #1f1f27;
+  --code-comment: #80808c;
+  --code-punct: #8a8a96;
+
+  --diff-add-bg: #eaf6ee;
+  --diff-add-text: #13733a;
+  --diff-del-bg: #fdeeee;
+  --diff-del-text: #b42318;
+  --diff-hunk: #f2effd;
+
+  --focus: 0 0 0 3px rgba(110, 86, 207, 0.22);
+  --shadow-xs: 0 1px 2px rgba(16, 16, 24, 0.05);
+  --shadow-pop: 0 12px 32px rgba(16, 16, 24, 0.08), 0 1px 3px rgba(16, 16, 24, 0.06);
+  --shadow-card-hover: 0 2px 10px rgba(16, 16, 24, 0.04);
+  --shadow-composer: 0 1px 2px rgba(16, 16, 24, 0.04), 0 8px 28px rgba(16, 16, 24, 0.05);
+  /* The composer sits one step above the chat: lighter fill, a top highlight, a soft drop. */
+  --composer-bg: #ffffff;
+  --composer-border: rgba(16, 16, 24, 0.1);
+  --composer-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --composer-depth: 0 1px 1px rgba(16, 16, 24, 0.04), 0 4px 10px rgba(16, 16, 24, 0.05), 0 16px 36px rgba(16, 16, 24, 0.07);
+  --scrim: rgba(16, 16, 24, 0.28);
+  --skeleton: #efeff2;
+  --skeleton-shine: #f7f7f9;
+  --tooltip-bg: #1d1d23;
+  --tooltip-text: #f4f4f6;
+
+  /* Vendor marks keep their own colour, independent of the theme accent. */
+  --brand-anthropic: #c96442;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d0d10;
+  --surface: #141417;
+  --surface-2: #18181c;
+  --surface-sunken: #1e1e23;
+  --hover: rgba(255, 255, 255, 0.045);
+  --border: #25252b;
+  --border-strong: #33333b;
+  --text: #ececf0;
+  --text-2: #c6c6ce;
+  --text-muted: #9b9ba6;
+  --text-faint: #868690; /* 4.9:1 on the dark surface */
+
+  --accent: #9181f2;
+  --accent-fill: #6e56cf;
+  --accent-hover: #7c66dc;
+  --accent-soft: rgba(145, 129, 242, 0.13);
+  --accent-soft-hover: rgba(145, 129, 242, 0.2);
+  --accent-border: rgba(145, 129, 242, 0.38);
+  --accent-text: #b9aeff;
+  --on-accent: #ffffff;
+
+  --chip: #202026;
+  --chip-text: #d4d4db;
+
+  --warn-bg: rgba(242, 193, 78, 0.1);
+  --warn-border: rgba(242, 193, 78, 0.35);
+  --warn-text: #f5d27a;
+
+  --success: #34c46a;
+  --success-soft: rgba(52, 196, 106, 0.12);
+  --success-text: #5fd88a;
+  --danger: #f04b4b;
+  --danger-soft: rgba(240, 75, 75, 0.12);
+  --danger-text: #ff7b7b;
+  --info: #5b8cff;
+  --info-soft: rgba(91, 140, 255, 0.13);
+  --info-text: #8fb0ff;
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.13);
+  --violet-text: #c4b5fd;
+  --neutral-soft: #202026;
+  --neutral-text: #b6b6c0;
+
+  --code-bg: #111114;
+  --code-text: #dcdce3;
+  --code-kw: #b9aeff;
+  --code-str: #5fd6b4;
+  --code-num: #f07ac0;
+  --code-fn: #dcdce3;
+  --code-comment: #6c6c78;
+  --code-punct: #8a8a96;
+
+  --diff-add-bg: rgba(52, 196, 106, 0.11);
+  --diff-add-text: #6fe09a;
+  --diff-del-bg: rgba(240, 75, 75, 0.11);
+  --diff-del-text: #ff8b8b;
+  --diff-hunk: rgba(145, 129, 242, 0.12);
+
+  --focus: 0 0 0 3px rgba(145, 129, 242, 0.32);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-composer: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.28);
+  --composer-bg: #1e1e24;
+  --composer-border: rgba(255, 255, 255, 0.09);
+  --composer-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --composer-depth: 0 1px 1px rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3), 0 20px 44px rgba(0, 0, 0, 0.35);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --skeleton: #1c1c21;
+  --skeleton-shine: #25252b;
+  --tooltip-bg: #ececf0;
+  --tooltip-text: #141417;
+
+  --brand-anthropic: #e08a6c;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+    --topbar-h: 52px;
+  }
+}
+
+/*
+ * Work tier (docs/PLAN-ACCOUNTS-AND-TIERS.md): the whole shell takes a teal
+ * accent while a Work project is on screen, so Work is never mistaken for
+ * Personal. White on the teal fill is 5.6:1; the text colour is 7:1 on its soft.
+ */
+:root[data-tier="work"] {
+  --accent: #0f766e;
+  --accent-fill: #0d6b63;
+  --accent-hover: #0b5c55;
+  --accent-soft: #e7f5f3;
+  --accent-soft-hover: #d6ede9;
+  --accent-border: #a9d9d2;
+  --accent-text: #0a5650;
+}
+:root[data-tier="work"][data-theme="dark"] {
+  --accent: #2cc4b0;
+  --accent-fill: #0f766e;
+  --accent-hover: #12897f;
+  --accent-soft: rgba(44, 196, 176, 0.13);
+  --accent-soft-hover: rgba(44, 196, 176, 0.2);
+  --accent-border: rgba(44, 196, 176, 0.38);
+  --accent-text: #7fe3d4;
+}

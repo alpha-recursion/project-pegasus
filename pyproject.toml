@@ -1,0 +1,62 @@
+[project]
+name = "pegasus"
+version = "0.1.0"
+description = "Local-first AI Engineering Control Plane: decomposes work into safe parallel tasks across replaceable coding agents."
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "typer>=0.15.0",
+    "pydantic>=2.9.0",
+    "rich>=13.9.0",
+]
+
+[project.scripts]
+pegasus = "pegasus.cli:app"
+
+[project.optional-dependencies]
+# The dashboard's backend. An optional extra rather than a core dependency: the
+# CLI is the whole system and the UI is a view over it, so `pegasus run` must not
+# require a web framework to be installed.
+ui = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+]
+# Model provider SDKs for the conversation layer. Optional for the same reason
+# `ui` is: an orchestration run drives a vendor CLI and must not require an HTTP
+# client for a provider it never calls. A provider whose SDK is absent reports
+# itself unavailable rather than raising - see `providers/base.py`.
+chat = [
+    "anthropic>=0.40.0",
+    "google-genai>=1.0.0",
+    "openai>=1.60.0",
+]
+# Local speech-to-text for the composer's mic (docs/PLAN-CHAT-PARITY.md §4).
+# Optional and not in the installer's base bundle: it is large (onnxruntime,
+# ctranslate2, PyAV), and nothing else needs it. The speech model itself is
+# downloaded on first use, after the person approves it in the app.
+voice = [
+    "faster-whisper>=1.1.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "anthropic>=0.40.0",
+    "google-genai>=1.0.0",
+    "openai>=1.60.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pegasus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"

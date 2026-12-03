@@ -1,0 +1,259 @@
+/* ---------- Schedule ---------- */
+.schedule-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--s5);
+  margin-bottom: var(--s6);
+}
+.schedule-top + .banner { margin-bottom: var(--s6); }
+.breaker-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.stat-of {
+  font-size: var(--fs-lg);
+  color: var(--text-faint);
+  font-weight: var(--fw-medium);
+}
+.capacity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.capacity-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notes {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.notes li {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.notes svg { flex: none; margin-top: 3px; }
+.dep-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+}
+.dep-chip:hover { border-color: var(--border-strong); }
+
+/* ---------- Graph ---------- */
+.graph-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  flex-wrap: wrap;
+  margin: var(--s4) 0 var(--s3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.graph-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-line {
+  display: inline-block;
+  width: 28px;
+  height: 0;
+  border-top: 2px solid var(--border-strong);
+}
+.lg-conflict { border-top: 2px dashed var(--danger); }
+.lg-other { border-top: 2px dotted var(--info); }
+.zoom-val {
+  min-width: 42px;
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+.graph-canvas {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(circle, var(--border) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--surface-2);
+  overflow: auto;
+  min-height: 420px;
+  max-height: calc(100vh - 290px);
+}
+.graph-canvas svg { display: block; }
+.graph-skel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+  padding: var(--s6);
+}
+.gnode { cursor: pointer; outline: none; }
+.gnode-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1;
+  transition: stroke var(--t-fast);
+}
+.gnode.is-hot .gnode-box,
+.gnode:focus-visible .gnode-box {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.gnode.in-cycle .gnode-box { stroke: var(--danger); stroke-width: 1.5; }
+.gnode-ref {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  fill: var(--text-muted);
+}
+.gnode-state {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  fill: var(--text-muted);
+}
+.gnode-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+  fill: var(--text);
+}
+
+/* ---------- Activity ---------- */
+.activity-cols { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.toolbar-select { width: 240px; }
+.commit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.commit-list li {
+  padding: var(--s3) var(--s5);
+  border-bottom: 1px solid var(--border);
+}
+.commit-list li:last-child { border-bottom: 0; }
+
+/* ---------- Memory ---------- */
+.tab-intro {
+  margin: calc(var(--s2) * -1) 0 var(--s4);
+  font-size: var(--fs-sm);
+}
+.mem { padding: var(--s4) var(--s5); }
+.mem.is-revoked { background: var(--surface-2); }
+.mem.is-revoked .mem-statement {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-strong);
+}
+.mem-head {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+}
+.mem-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  background: var(--surface-sunken);
+  color: var(--text-2);
+}
+.mem-violet { background: var(--violet-soft); color: var(--violet-text); }
+.mem-danger { background: var(--danger-soft); color: var(--danger-text); }
+.mem-warn { background: var(--warn-bg); color: var(--warn-text); }
+.mem-info { background: var(--info-soft); color: var(--info-text); }
+.mem-meta { font-size: var(--fs-sm); }
+.mem-kind { font-weight: var(--fw-medium); color: var(--text-2); }
+.mem-statement {
+  margin-top: 2px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+}
+.mem-detail {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.mem-revoked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  color: var(--danger-text);
+}
+.mem-confidence {
+  flex: none;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+.mem-confidence .meter { width: 100%; height: 4px; }
+.mem-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s3) 0 0 46px;
+  flex-wrap: wrap;
+}
+.mem-prov {
+  margin: var(--s2) 0 0 46px;
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  background: var(--surface-sunken);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  font-size: var(--fs-sm);
+}
+.link-mono { color: var(--accent-text); }
+.link-mono:hover { text-decoration: underline; }
+.conflict-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: center;
+}
+.conflict-vs {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+}
+
+@media (max-width: 1023px) {
+  .schedule-top,
+  .activity-cols { grid-template-columns: minmax(0, 1fr); }
+  .conflict-pair { grid-template-columns: minmax(0, 1fr); }
+  .conflict-vs { justify-self: center; }
+}
+@media (max-width: 767px) {
+  .toolbar-select { width: 100%; }
+  .mem-foot,
+  .mem-prov { margin-left: 0; }
+  .mem-confidence { width: 56px; }
+}
