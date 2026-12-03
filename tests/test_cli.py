@@ -244,7 +244,8 @@ def test_repo_baseline_is_honest_about_being_absent(initialized: Path):
     result = runner.invoke(app, ["repo", "baseline"])
     assert result.exit_code == 1
     assert "no baseline recorded" in result.output
-    assert "pegasus repo baseline --capture" in result.output
+    # Rich wraps long lines, so compare with the wrapping undone.
+    assert "pegasus repo baseline --capture" in " ".join(result.output.split())
 
 
 def test_repo_baseline_reports_a_recorded_one_and_flags_staleness(initialized: Path):
@@ -713,7 +714,8 @@ def test_run_dry_run_shows_the_command_and_prompt(initialized: Path):
         pytest.skip("installed Claude Code cannot enforce scope; nothing to dry-run")
 
     assert result.exit_code == 0, result.output
-    assert "scope hook" in result.output  # enforcement is wired into the launch
+    # Rich wraps long lines (the CLI path alone can fill one), so undo the wrapping.
+    assert "scope hook" in " ".join(result.output.split())  # enforcement is wired into the launch
     # Argument-free: the hook reads its context from the environment, so a
     # project name with a space cannot split into two arguments.
     assert "--project" not in result.output.split("prompt")[0]

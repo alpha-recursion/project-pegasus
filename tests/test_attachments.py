@@ -166,11 +166,14 @@ def test_an_image_with_no_file_is_said_to_be_unavailable_not_silently_dropped():
     assert "[attached image:" not in text
 
 
-def test_the_gemini_cli_argv_carries_the_path_and_never_inline_bytes(pegasus_home):
+def test_the_gemini_cli_argv_carries_the_path_and_never_inline_bytes(pegasus_home, monkeypatch):
     """agy rejects inline image content, so the bytes must not reach its argv."""
     from pegasus.providers.base import TurnRequest
     from pegasus.providers.gemini_cli import GeminiCliProvider
-    from test_provider_gemini_cli import model
+    from test_provider_gemini_cli import FAMILIES, model
+
+    # The model list comes from the test table, never from an installed agy.
+    monkeypatch.setattr("pegasus.providers.gemini_cli._families", lambda: list(FAMILIES))
 
     (block,) = attachments.validate_images([_upload()])
     history = attachments.materialize(5, [_message(1, MessageRole.USER, [block])])
